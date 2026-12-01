@@ -137,6 +137,24 @@ td.num{text-align:right;white-space:nowrap;font-weight:600}
 .girando.escuro{border-color:rgba(11,95,70,.25);border-top-color:var(--verde)}
 @keyframes g{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.girando{animation:none}}
+/* login */
+.entrada{position:fixed;inset:0;background:var(--fundo);z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.entrada .caixa{background:#fff;border:1px solid var(--borda);border-radius:22px;padding:32px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:16px}
+.entrada h1{margin:0;font-size:28px}
+.usuario{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;padding:6px 6px 6px 12px;border:2px solid var(--borda);border-radius:999px;background:#fff}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.sino{position:relative;width:44px;height:44px;border-radius:12px;border:2px solid var(--borda);background:#fff;display:flex;align-items:center;justify-content:center}
+.sino .ponto{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#D97706;border:2px solid #fff}
+.nota-att{border:1px solid var(--borda);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.nota-att h3{margin:0;font-size:19px}
+.nota-att .lado2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nota-att p{margin:0;font-size:15px;line-height:1.5}
+.nota-att p b{display:inline}
+.lista-users{display:flex;flex-direction:column;gap:10px}
+.user-linha{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--borda);border-radius:14px}
+.user-linha .nome{flex:1 1 200px}
+.interruptor{display:flex;align-items:center;gap:10px;font-weight:600}
+.interruptor input{width:22px;height:22px;accent-color:var(--verde)}
 @media (max-width:640px){.lado{margin-left:0}.grande{font-size:32px}.wrap{padding:0 16px}.card{padding:18px}}
 </style>
 </head>
@@ -145,14 +163,16 @@ td.num{text-align:right;white-space:nowrap;font-weight:600}
   <div class="wrap topo">
     <div class="marca">
       <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></div>
-      <div><b>Emissor de Notas</b><small>Alfa Contabilidade · NFS-e Nacional</small></div>
+      <div><b>Emissor de Notas</b><small><span id="nomeEsc">Escritório</span> · NFS-e Nacional</small></div>
     </div>
     <div class="lado">
+      <button type="button" class="sino" id="sino" aria-label="Atualizações e mudanças do governo" title="Atualizações e mudanças do governo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="ponto hide" id="sinoPonto"></span></button>
       <button type="button" class="cert" id="cert" title="Certificado digital do escritório">Certificado…</button>
       <div class="seg" role="group" aria-label="Modo de emissão">
         <button type="button" class="teste on" id="mTeste">Teste</button>
         <button type="button" class="real" id="mReal">Nota real</button>
       </div>
+      <button type="button" class="usuario" id="usuario" aria-label="Minha conta"><span id="uNome">—</span><span class="avatar" id="uIni">?</span></button>
     </div>
   </div>
   <div class="wrap"><nav class="abas" aria-label="Seções" id="abas">
@@ -161,6 +181,8 @@ td.num{text-align:right;white-space:nowrap;font-weight:600}
     <button type="button" data-aba="notas">Notas emitidas</button>
     <button type="button" data-aba="fechamento">Fechamento do mês</button>
     <button type="button" data-aba="clientes">Clientes</button>
+    <button type="button" data-aba="equipe" id="abaEquipe" class="hide">Equipe</button>
+    <button type="button" data-aba="atualizacoes">Atualizações</button>
   </nav></div>
   <div class="faixa teste" id="faixa"><div class="wrap">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
@@ -321,7 +343,78 @@ td.num{text-align:right;white-space:nowrap;font-weight:600}
     </table></div>
   </div>
 </section>
+<!-- ═════════ EQUIPE (admin) ═════════ -->
+<section id="aba-equipe" class="hide">
+  <div class="grade">
+    <div class="col">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:6px">
+          <h2 class="tit">Equipe do escritório</h2>
+          <button type="button" class="btn cheio peq" id="btnNovoUser" style="margin-left:auto">+ Novo usuário</button>
+        </div>
+        <p class="sub" style="margin-bottom:16px">Cada pessoa entra com o próprio login. O modo Teste/Nota real é de cada um, e tudo o que cada um faz fica registrado.</p>
+        <div class="lista-users" id="listaUsers"></div>
+      </div>
+      <div class="card">
+        <h2 class="tit">Quem fez o quê</h2>
+        <p class="sub" style="margin-bottom:12px">Últimas ações registradas.</p>
+        <div class="tabela"><table>
+          <thead><tr><th>Quando</th><th>Usuário</th><th>Ação</th><th>Detalhe</th></tr></thead>
+          <tbody id="auditoria"></tbody>
+        </table></div>
+      </div>
+    </div>
+    <aside>
+      <div class="card" style="display:flex;flex-direction:column;gap:14px">
+        <div class="rotulo">Acesso pela rede do escritório</div>
+        <label class="interruptor"><input type="checkbox" id="redeLig"> Outros computadores podem entrar</label>
+        <p class="mini" style="font-size:14px;margin:0">Desligado: só este computador usa o Emissor. Ligado: os outros computadores da mesma rede entram pelo navegador no endereço abaixo, cada um com seu login. O certificado continua só neste computador.</p>
+        <div class="kpi"><small>Endereço para os outros computadores</small><b style="font-size:18px;word-break:break-all" id="redeEnd">—</b></div>
+        <div id="redeAviso" class="mini" style="font-size:14px"></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px">
+        <div class="rotulo">Papéis</div>
+        <p style="margin:0;font-size:15px"><b>Administrador</b>: tudo, mais equipe, certificado e acesso pela rede.</p>
+        <p style="margin:0;font-size:15px"><b>Operador</b>: emitir, lote, notas, cancelar e fechamento.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ═════════ ATUALIZAÇÕES ═════════ -->
+<section id="aba-atualizacoes" class="hide">
+  <div class="grade">
+    <div class="col">
+      <div class="card">
+        <h2 class="tit">Atualizações e mudanças do governo</h2>
+        <p class="sub" style="margin-bottom:16px">O que mudou na NFS-e Nacional e o que o robô fez a respeito. A mais recente fica em cima.</p>
+        <div style="display:flex;flex-direction:column;gap:12px" id="notasAtt"></div>
+      </div>
+    </div>
+    <aside>
+      <div class="card" style="display:flex;flex-direction:column;gap:12px">
+        <div class="rotulo">Motor fiscal (biblioteca)</div>
+        <div class="dois"><div><small>Instalada</small><b id="libInst">—</b></div><div><small>Mais nova</small><b id="libUlt">—</b></div></div>
+        <div id="libMsg" class="confere ok">—</div>
+        <a class="mini" style="font-size:14px" id="libLog" href="#" target="_blank" rel="noopener">Ver o que mudou em cada versão</a>
+      </div>
+    </aside>
+  </div>
+</section>
 </main>
+
+<div class="entrada hide" id="entrada">
+  <form class="caixa" id="formEntrar" autocomplete="on">
+    <div class="marca"><div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></div><div><b>Emissor de Notas</b><small>NFS-e Nacional</small></div></div>
+    <h1 class="disp" id="entTit">Entrar</h1>
+    <p class="sub" id="entSub" style="margin:0">Use o seu login do escritório.</p>
+    <div class="campo hide" id="entNomeBox"><label for="entNome">Seu nome</label><input id="entNome" autocomplete="name"></div>
+    <div class="campo"><label for="entLogin">Login</label><input id="entLogin" autocomplete="username" autocapitalize="none"></div>
+    <div class="campo"><label for="entSenha">Senha</label><input id="entSenha" type="password" autocomplete="current-password"></div>
+    <div id="entErro" class="mini" style="color:#A1271B;font-size:15px"></div>
+    <button type="submit" class="btn cheio" style="height:56px;font-size:18px" id="entBtn">Entrar</button>
+  </form>
+</div>
 
 <div class="fundo-modal hide" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTit"><div class="modal" id="modalCorpo"></div></div>
 
@@ -349,6 +442,7 @@ async function api(caminho, corpo, metodo) {
   else if (corpo) { opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(corpo); }
   const r = await fetch(caminho, opt);
   const j = await r.json();
+  if (r.status === 401 && caminho !== "/api/entrar") { mostrarEntrada(false); throw new Error(j.mensagem || "Entre com seu usuário."); }
   if (!j.ok) throw new Error(j.mensagem || "erro");
   return j;
 }
@@ -402,8 +496,10 @@ function pedirSenha() {
 $("cert").onclick = () => mostraAba("clientes");
 function mostraAba(n) {
   document.querySelectorAll("#abas button").forEach((b) => b.classList.toggle("on", b.dataset.aba === n));
-  ["emitir", "lote", "notas", "fechamento", "clientes"].forEach((a) => $("aba-" + a).classList.toggle("hide", a !== n));
+  ABAS.forEach((a) => $("aba-" + a).classList.toggle("hide", a !== n));
   if (n === "notas") carregaNotas();
+  if (n === "equipe") carregaEquipe();
+  if (n === "atualizacoes") carregaAtt();
 }
 $("abas").addEventListener("click", (e) => { const b = e.target.closest("[data-aba]"); if (b) mostraAba(b.dataset.aba); });
 
@@ -567,7 +663,7 @@ function pintaNotas() {
   $("notasKpis").innerHTML = `<div class="kpi"><small>Notas</small><b>${val.length}</b></div><div class="kpi"><small>Valor total</small><b>R$ ${brl(val.reduce((s, n) => s + num(n.valor), 0))}</b></div><div class="kpi"><small>Canceladas</small><b>${L.length - val.length}</b></div>`;
   $("notasLinhas").innerHTML = L.length ? L.map((n) => {
     const canc = n.situacao === "cancelada";
-    return `<tr><td style="white-space:nowrap">${esc(n.data)}${n.ambiente !== "producao" ? '<div><span class="badge teste" style="margin-top:4px">teste</span></div>' : ""}</td>
+    return `<tr><td style="white-space:nowrap">${esc(n.data)}${n.usuario ? `<div class="mini">por ${esc(n.usuario)}</div>` : ""}${n.ambiente !== "producao" ? '<div><span class="badge teste" style="margin-top:4px">teste</span></div>' : ""}${canc && n.cancelada_por ? `<div class="mini" style="color:#A1271B">cancelada por ${esc(n.cancelada_por)}</div>` : ""}</td>
       <td style="font-weight:700">${esc(n.numero)}</td><td>${esc(n.cliente)}</td><td>${esc(n.tomador)}<div class="mini">${esc(fmtDoc(n.tomador_doc || ""))}</div></td>
       <td class="num">R$ ${brl(num(n.valor))}</td><td><span class="badge${canc ? " canc" : ""}">${canc ? "Cancelada" : "Emitida"}</span></td>
       <td style="white-space:nowrap;text-align:right"><a class="btn peq neutro" href="${urlArquivo(n.pdf)}" target="_blank" rel="noopener">PDF</a>
@@ -618,10 +714,108 @@ function pintaCadastro() {
     <td>${c.pendencias.length ? `<span class="badge erro">Falta: ${esc(c.pendencias.join(", "))}</span>` : '<span class="badge">Pronto</span>'}${(c.pendente_extra || []).map((p) => `<div class="mini" style="margin-top:4px">${esc(p)}</div>`).join("")}</td></tr>`).join("");
 }
 
+/* ── LOGIN / CONTA ── */
+const ABAS = ["emitir", "lote", "notas", "fechamento", "clientes", "equipe", "atualizacoes"];
+let configurando = false;
+function mostrarEntrada(primeira) {
+  configurando = !!primeira;
+  $("entrada").classList.remove("hide");
+  $("entTit").textContent = primeira ? "Primeiro acesso" : "Entrar";
+  $("entSub").textContent = primeira ? "Crie o usuário administrador do escritório. Depois ele cadastra os demais." : "Use o seu login do escritório.";
+  $("entNomeBox").classList.toggle("hide", !primeira);
+  $("entBtn").textContent = primeira ? "Criar e entrar" : "Entrar";
+  $("entSenha").autocomplete = primeira ? "new-password" : "current-password";
+  setTimeout(() => (primeira ? $("entNome") : $("entLogin")).focus(), 50);
+}
+$("formEntrar").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("entErro").textContent = ""; $("entBtn").disabled = true;
+  try {
+    const corpo = { login: $("entLogin").value, senha: $("entSenha").value, nome: $("entNome").value };
+    await api(configurando ? "/api/configurar" : "/api/entrar", corpo);
+    $("entrada").classList.add("hide"); $("entSenha").value = "";
+    await recarregaEstado();
+  } catch (err) { $("entErro").textContent = err.message; }
+  $("entBtn").disabled = false;
+});
+function pintaUsuario(u) {
+  S.usuario = u;
+  $("uNome").textContent = u.nome.split(" ")[0];
+  $("uIni").textContent = u.nome.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
+  $("abaEquipe").classList.toggle("hide", u.papel !== "admin");
+}
+$("usuario").onclick = () => {
+  const u = S.usuario || {};
+  modal(`<h3 id="modalTit">${esc(u.nome)}</h3><div class="mini" style="font-size:15px">Login: <b>${esc(u.login)}</b> · ${u.papel === "admin" ? "Administrador" : "Operador"}</div>
+    <div class="campo"><label for="mAtual">Senha atual</label><input id="mAtual" type="password" autocomplete="current-password"></div>
+    <div class="campo"><label for="mNova">Nova senha <span>(mínimo 6)</span></label><input id="mNova" type="password" autocomplete="new-password"></div>
+    <div id="mErr" class="mini" style="color:#A1271B"></div>
+    <div class="bts"><button type="button" class="btn neutro" id="mSair">Sair</button><button type="button" class="btn" id="mTroca">Trocar senha</button><button type="button" class="btn cheio" data-fechar>Fechar</button></div>`);
+  $("mSair").onclick = async () => { await api("/api/sair", {}); fechaModal(); if (DEMO) location.reload(); else mostrarEntrada(false); };
+  $("mTroca").onclick = async () => { try { await api("/api/minha_senha", { atual: $("mAtual").value, nova: $("mNova").value }); $("mErr").style.color = "#0B5F46"; $("mErr").textContent = "Senha trocada."; } catch (e) { $("mErr").style.color = "#A1271B"; $("mErr").textContent = e.message; } };
+};
+
+/* ── EQUIPE ── */
+async function carregaEquipe() {
+  let r; try { r = await api("/api/equipe"); } catch (e) { return; }
+  $("listaUsers").innerHTML = r.usuarios.map((u) => `<div class="user-linha">
+      <span class="avatar">${esc(u.nome.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase())}</span>
+      <div class="nome"><b>${esc(u.nome)}</b>${u.id === S.usuario.id ? ' <span class="mini">(você)</span>' : ""}<div class="mini">login: ${esc(u.login)} · último acesso: ${esc(u.ultimo_acesso || "nunca")}</div></div>
+      <span class="badge ${u.papel === "admin" ? "azul" : "cinza"}">${u.papel === "admin" ? "Administrador" : "Operador"}</span>
+      <span class="badge ${u.ambiente === "producao" ? "canc" : "teste"}">${u.ambiente === "producao" ? "Nota real" : "Teste"}</span>
+      ${u.ativo ? "" : '<span class="badge erro">Desativado</span>'}
+      <button type="button" class="btn peq neutro" data-edit="${esc(u.id)}">Editar</button></div>`).join("");
+  S.equipe = r.usuarios;
+  $("auditoria").innerHTML = r.auditoria.length ? r.auditoria.map((a) => `<tr><td style="white-space:nowrap">${esc(a.quando)}</td><td>${esc(a.usuario)}</td><td>${esc(a.acao)}</td><td class="mini" style="font-size:14px">${esc(a.detalhe)}${a.ip && a.ip !== "127.0.0.1" ? " · " + esc(a.ip) : ""}</td></tr>`).join("")
+    : '<tr><td colspan="4" class="mini" style="padding:20px">Nada registrado ainda.</td></tr>';
+  $("redeLig").checked = r.acesso_rede; $("redeEnd").textContent = r.acesso_rede ? r.endereco_rede : "desligado";
+}
+$("redeLig").onchange = async () => { try { const r = await api("/api/acesso_rede", { ligado: $("redeLig").checked }); $("redeAviso").textContent = r.aviso || ""; carregaEquipe(); } catch (e) { alert(e.message); } };
+function formUser(u) {
+  const novo = !u; u = u || { nome: "", login: "", papel: "operador", ativo: true };
+  modal(`<h3 id="modalTit">${novo ? "Novo usuário" : "Editar " + esc(u.nome)}</h3>
+    <div class="campo"><label for="fuNome">Nome</label><input id="fuNome" value="${esc(u.nome)}"></div>
+    <div class="campo"><label for="fuLogin">Login</label><input id="fuLogin" value="${esc(u.login)}" ${novo ? "" : "disabled"} autocapitalize="none"></div>
+    <div class="campo"><label for="fuSenha">${novo ? "Senha inicial" : "Nova senha"} <span>${novo ? "(mínimo 6)" : "(deixe vazio para manter)"}</span></label><input id="fuSenha" type="password" autocomplete="new-password"></div>
+    <div class="campo"><label for="fuPapel">Papel</label><select id="fuPapel"><option value="operador"${u.papel === "operador" ? " selected" : ""}>Operador</option><option value="admin"${u.papel === "admin" ? " selected" : ""}>Administrador</option></select></div>
+    ${novo ? "" : `<label class="interruptor"><input type="checkbox" id="fuAtivo"${u.ativo ? " checked" : ""}> Ativo (pode entrar)</label>`}
+    <div id="mErr" class="mini" style="color:#A1271B"></div>
+    <div class="bts"><button type="button" class="btn neutro" data-fechar>Cancelar</button><button type="button" class="btn cheio" id="fuSalvar">Salvar</button></div>`);
+  $("fuSalvar").onclick = async () => {
+    const b = { nome: $("fuNome").value, papel: $("fuPapel").value };
+    if (novo) { b.login = $("fuLogin").value; b.senha = $("fuSenha").value; } else { b.ativo = $("fuAtivo").checked; if ($("fuSenha").value) b.senha = $("fuSenha").value; }
+    try { await api(novo ? "/api/equipe" : "/api/equipe/" + u.id, b); fechaModal(); carregaEquipe(); } catch (e) { $("mErr").textContent = e.message; }
+  };
+}
+$("btnNovoUser").onclick = () => formUser(null);
+$("listaUsers").addEventListener("click", (e) => { const b = e.target.closest("[data-edit]"); if (b) formUser(S.equipe.find((u) => u.id === b.dataset.edit)); });
+
+/* ── ATUALIZAÇÕES ── */
+const TIPO_ATT = { governo: ["Mudança do governo", "azul"], ajuste: ["Ajuste no robô", "cinza"], aviso: ["Vem aí", "teste"] };
+async function carregaAtt() {
+  let r; try { r = await api("/api/atualizacoes"); } catch (e) { return; }
+  try { localStorage.setItem("att_visto", r.notas[0].data); } catch (e) {}
+  $("sinoPonto").classList.add("hide");
+  $("notasAtt").innerHTML = r.notas.map((n) => {
+    const [t, cor] = TIPO_ATT[n.tipo] || ["", "cinza"];
+    return `<article class="nota-att"><div class="lado2"><span class="badge ${cor}">${t}</span>
+      <span class="badge ${n.status === "pendente" ? "erro" : ""}">${n.status === "pendente" ? "Pendente no robô" : "Robô atualizado"}</span>
+      <span class="mini" style="font-size:14px">${esc(n.data.split("-").reverse().join("/"))}</span></div>
+      <h3>${esc(n.titulo)}</h3><p><b>O que mudou:</b> ${esc(n.governo)}</p><p><b>No robô:</b> ${esc(n.robo)}</p></article>`;
+  }).join("");
+  const b = r.biblioteca;
+  $("libInst").textContent = b.instalada; $("libUlt").textContent = b.ultima || "sem internet";
+  $("libMsg").className = "confere " + (b.tem_nova ? "mal" : "ok");
+  $("libMsg").innerHTML = b.tem_nova ? `Saiu a versão <b>${esc(b.ultima)}</b>. Peça a atualização ao suporte: pode trazer correções de regras novas do governo.` : ICON_OK + " Está na versão mais nova.";
+  $("libLog").href = b.changelog;
+}
+$("sino").onclick = () => mostraAba("atualizacoes");
+
 /* ── início ── */
 async function recarregaEstado(manterTela) {
   const r = await api("/api/estado");
   S.amb = r.ambiente; S.clientes = r.clientes; S.cert = r.certificado;
+  if (r.usuario) pintaUsuario(r.usuario);
+  if (r.atualizacoes) { let visto = ""; try { visto = localStorage.getItem("att_visto") || ""; } catch (e) {} $("sinoPonto").classList.toggle("hide", !(r.atualizacoes.biblioteca_nova || r.atualizacoes.ultima_data > visto)); }
   pintaModo(); pintaCert(); pintaCadastro();
   $("fCli").innerHTML = '<option value="">Todos</option>' + S.clientes.map((c) => `<option value="${esc(c.id)}">${esc(c.apelido || c.nome)}</option>`).join("");
   $("fecClis").innerHTML = S.clientes.filter((c) => !c.pendencias.length).map((c) => `<label><input type="checkbox" value="${esc(c.id)}" checked> ${esc(c.apelido || c.nome)}</label>`).join("");
@@ -632,11 +826,16 @@ async function recarregaEstado(manterTela) {
   escolheCliente(pronto >= 0 ? pronto : 0);
 }
 (async function inicio() {
-  try { await fetch("/api/estado").then((r) => { if (!r.ok) throw 0; return r.json(); }).then((j) => { if (!j.ok) throw 0; }); }
+  let s = null;
+  try { s = await fetch("/api/sessao").then((r) => { if (!r.ok) throw 0; return r.json(); }); if (!s.ok) throw 0; }
   catch (e) { DEMO = true; $("demo").classList.remove("hide"); }
-  pintaModo(); await recarregaEstado();
+  pintaModo();
+  if (!DEMO && s.escritorio) $("nomeEsc").textContent = s.escritorio;
+  if (DEMO && window.DEMO_ESCRITORIO) $("nomeEsc").textContent = window.DEMO_ESCRITORIO;
+  if (!DEMO && (s.configurar || !s.usuario)) { mostrarEntrada(s.configurar); return; }
+  await recarregaEstado();
   const [aba, acao] = location.hash.slice(1).split("+");
-  if (["emitir", "lote", "notas", "fechamento", "clientes"].includes(aba)) mostraAba(aba);
+  if (ABAS.includes(aba)) mostraAba(aba);
   if (acao === "rodar") ({ emitir: () => $("btnRepetir").click(), fechamento: () => $("btnFec").click() }[aba] || (() => {}))();
   if (acao === "teste") { $("fTeste").checked = true; pintaNotas(); }
 })();
