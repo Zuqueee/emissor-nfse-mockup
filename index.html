@@ -4,95 +4,140 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Emissor de Notas — mockup</title>
+<title>Emissor de Notas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--verde:#0B5F46;--verde-claro:#F2FAF7;--tinta:#16191F;--cinza:#5A6270;--borda:#E2E5EA;--campo:#D5D9E0;--fundo:#F4F5F7;--real:#B42318;--teste:#B7791F}
+:root{--verde:#0B5F46;--verde2:#073F2F;--vclaro:#F2FAF7;--vborda:#9AD7C2;--tinta:#16191F;--cinza:#5A6270;--borda:#E2E5EA;--campo:#D5D9E0;--fundo:#F4F5F7;--real:#B42318;--teste:#B7791F;--erro:#A1271B;--erroBg:#FBE9E7}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fundo);font-family:Inter,system-ui,sans-serif;color:var(--tinta);font-size:17px}
-button,input,textarea,select{font-family:inherit;color:inherit}
+button,input,textarea,select{font-family:inherit;color:inherit;font-size:inherit}
 button{cursor:pointer}
-input:focus,textarea:focus,select:focus{outline:3px solid #9AD7C2;outline-offset:1px}
-button:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
-h1,h2,.display{font-family:'Space Grotesk',Inter,sans-serif}
+button:disabled{cursor:not-allowed;opacity:.55}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--vborda);outline-offset:1px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+a{color:var(--verde)}
+h1,h2,h3,.disp{font-family:'Space Grotesk',Inter,sans-serif}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.hide{display:none!important}
+/* topo */
 header{background:#fff;border-bottom:1px solid var(--borda)}
-.topo{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:16px 0}
+.topo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding:14px 0}
 .marca{display:flex;align-items:center;gap:12px}
-.logo{width:44px;height:44px;border-radius:12px;background:var(--verde);display:flex;align-items:center;justify-content:center}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--verde);display:flex;align-items:center;justify-content:center;flex:none}
 .marca b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:21px;line-height:1.1}
 .marca small{font-size:14px;color:var(--cinza)}
-.abas{display:flex;gap:6px;background:#EEF0F3;padding:5px;border-radius:12px}
-.abas button{height:44px;padding:0 18px;border-radius:9px;border:0;font-size:16px;font-weight:600;background:transparent;color:#4A5260}
-.abas button.on{background:#fff;color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.modo{margin-left:auto;display:flex;align-items:center;gap:10px}
-.modo span{font-size:14px;color:var(--cinza)}
+.lado{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cert{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;background:#E3F4EE;color:var(--verde)}
+.cert.ruim{background:var(--erroBg);color:var(--erro)}
 .seg{display:flex;border:2px solid var(--campo);border-radius:12px;overflow:hidden}
-.seg button{height:44px;padding:0 18px;border:0;font-size:16px;font-weight:700;background:#fff;color:#4A5260}
-.seg button.teste.on{background:var(--teste);color:#fff}
-.seg button.real.on{background:var(--real);color:#fff}
+.seg button{height:44px;padding:0 16px;border:0;font-weight:700;background:#fff;color:#4A5260;font-size:16px}
+.seg .teste.on{background:var(--teste);color:#fff}
+.seg .real.on{background:var(--real);color:#fff}
+nav.abas{display:flex;gap:4px;overflow-x:auto;padding:0 0 0;border-top:1px solid var(--borda)}
+nav.abas button{height:52px;padding:0 18px;border:0;background:transparent;font-weight:600;color:#4A5260;border-bottom:3px solid transparent;white-space:nowrap;font-size:16px;display:flex;align-items:center;gap:8px}
+nav.abas button.on{color:var(--verde);border-bottom-color:var(--verde)}
 .faixa{font-weight:600;font-size:15px}
 .faixa .wrap{display:flex;align-items:center;gap:10px;padding:10px 24px}
 .faixa.teste{background:#FFF4D6;color:#6B4A06;border-bottom:1px solid #F1DFA6}
 .faixa.real{background:var(--real);color:#fff}
-main{padding:28px 0 48px}
+.demo{background:#1E293B;color:#E2E8F0;font-size:14px}
+.demo .wrap{padding:8px 24px}
+main{padding:26px 0 60px}
+/* blocos */
 .grade{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 .col{flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:20px}
+aside{flex:1 1 340px;min-width:0;position:sticky;top:12px;display:flex;flex-direction:column;gap:16px}
 .card{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:24px}
 .passo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.passo i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
-.passo h2{margin:0;font-size:22px}
+.passo i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.passo h2,.tit{margin:0;font-size:22px}
+.sub{color:var(--cinza);font-size:15px;margin:4px 0 0}
 .clientes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.cli{text-align:left;padding:16px;border-radius:14px;background:#fff;border:2px solid var(--borda);min-height:110px}
-.cli.on{background:var(--verde-claro);border:3px solid var(--verde)}
+.cli{text-align:left;padding:16px;border-radius:14px;background:#fff;border:2px solid var(--borda);min-height:108px}
+.cli.on{background:var(--vclaro);border:3px solid var(--verde)}
 .cli b{display:block;font-size:17px;line-height:1.25}
 .cli small{display:block;font-size:13px;color:var(--cinza);margin-top:4px}
 .cli em{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:var(--verde);font-style:normal}
+.cli em.pend{color:#8A5A00}
+.repetir{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px 16px;border-radius:14px;background:#F6F3FF;border:2px dashed #B9A8F0}
+.repetir div{flex:1 1 260px;font-size:15px}
+.repetir b{display:block;font-size:16px}
+.btn{height:52px;padding:0 20px;border-radius:12px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--verde);background:#fff;color:var(--verde);text-decoration:none}
+.btn.cheio{background:var(--verde);color:#fff}
+.btn.roxo{border-color:#5B3FC4;background:#5B3FC4;color:#fff}
+.btn.peq{height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn.neutro{border-color:var(--campo);color:var(--tinta)}
+.btn.perigo{border-color:transparent;color:var(--erro);background:transparent}
 .dica{font-size:14px;color:var(--cinza);margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.chip{min-height:44px;padding:8px 16px;border-radius:999px;font-size:15px;font-weight:600;background:#fff;border:2px solid var(--campo)}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;font-size:15px;font-weight:600;background:#fff;border:2px solid var(--campo);text-align:left}
 .chip.on{background:var(--verde);color:#fff;border-color:var(--verde)}
 .linha{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
-.campo{display:flex;flex-direction:column;gap:6px}
+.campo{display:flex;flex-direction:column;gap:6px;min-width:0}
 .campo label{font-size:15px;font-weight:600}
 .campo label span{font-weight:400;color:var(--cinza)}
-.campo input,.campo select{height:52px;border:2px solid var(--campo);border-radius:12px;padding:0 14px;font-size:18px;background:#fff}
-.campo textarea{border:2px solid var(--campo);border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.45;resize:vertical}
-.btn-sec{height:52px;padding:0 18px;border-radius:12px;border:2px solid var(--verde);background:#fff;color:var(--verde);font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
-.valor{display:flex;align-items:center;height:64px;border:2px solid var(--verde);border-radius:12px;padding:0 16px;gap:8px;background:var(--verde-claro)}
+.campo input,.campo select{height:52px;border:2px solid var(--campo);border-radius:12px;padding:0 14px;font-size:18px;background:#fff;width:100%}
+.campo textarea{border:2px solid var(--campo);border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.45;resize:vertical;width:100%}
+.valor{display:flex;align-items:center;height:64px;border:2px solid var(--verde);border-radius:12px;padding:0 16px;gap:8px;background:var(--vclaro)}
 .valor span{font-size:20px;font-weight:600;color:#3B4250}
-.valor input{border:0;background:transparent;font-size:28px;font-weight:700;width:100%;outline:none;height:auto;padding:0}
+.valor input{border:0!important;background:transparent!important;font-size:28px!important;font-weight:700;height:auto!important;padding:0!important;outline:none}
 .alto{height:64px!important}
-aside{flex:1 1 340px;min-width:0;position:sticky;top:16px}
-.resumo{display:flex;flex-direction:column;gap:16px}
-.rotulo{font-size:14px;font-weight:600;color:var(--cinza);letter-spacing:.04em;text-transform:uppercase}
 .mini{font-size:13px;color:var(--cinza)}
+.rotulo{font-size:14px;font-weight:600;color:var(--cinza);letter-spacing:.04em;text-transform:uppercase}
 .grande{font-size:40px;font-weight:700;line-height:1.1}
 .itens{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--borda);padding-top:14px}
-.itens div div:last-child{font-weight:600}
+.itens div div:last-child{font-weight:600;overflow-wrap:anywhere}
 .dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .dois div{background:var(--fundo);border-radius:12px;padding:10px 12px}
 .dois small{display:block;font-size:12px;color:var(--cinza)}
-.btn-emitir{height:68px;border-radius:16px;border:0;font-size:21px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--verde)}
+.confere{border-radius:12px;padding:12px 14px;font-size:15px}
+.confere.ok{background:#E3F4EE;color:var(--verde);font-weight:600;display:flex;gap:8px;align-items:center}
+.confere.mal{background:#FFF4D6;color:#6B4A06}
+.confere.mal ul{margin:6px 0 0;padding-left:20px}
+.btn-emitir{height:68px;border-radius:16px;border:0;font-size:21px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--verde);width:100%}
 .btn-emitir.real{background:var(--real)}
-.ok{border:2px solid var(--verde);align-items:center;text-align:center}
-.ok .selo{width:72px;height:72px;border-radius:50%;background:#E3F4EE;display:flex;align-items:center;justify-content:center}
-.ok .acoes{display:flex;flex-direction:column;gap:10px;width:100%}
-.ok .acoes button{height:56px;border-radius:14px;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
-.p1{border:0;background:var(--verde);color:#fff}
-.p2{border:2px solid var(--verde);background:#fff;color:var(--verde)}
-.p3{border:0!important;background:transparent;color:#3B4250;font-size:16px!important;font-weight:600!important;text-decoration:underline;height:48px!important}
+.resultado{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.resultado.ok{border:2px solid var(--verde)}
+.resultado.mal{border:2px solid var(--erro);text-align:left;align-items:stretch}
+.selo{width:72px;height:72px;border-radius:50%;background:#E3F4EE;display:flex;align-items:center;justify-content:center}
+.acoes{display:flex;flex-direction:column;gap:10px;width:100%}
+pre.msg{white-space:pre-wrap;font-family:inherit;margin:0;font-size:15px;line-height:1.5}
+/* tabelas */
 .tabela{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:16px;min-width:760px}
-th{text-align:left;color:var(--cinza);font-size:13px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:2px solid var(--borda)}
-td{padding:14px 12px;border-bottom:1px solid #EEF0F3}
-.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700;background:#E3F4EE;color:var(--verde)}
-.badge.canc{background:#FBE9E7;color:#A1271B}
-.tb{height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--campo);background:#fff;font-size:14px;font-weight:600}
-.tb.x{border:0;background:transparent;color:#A1271B}
-.hide{display:none!important}
-@media (max-width:640px){.modo{margin-left:0}.grande{font-size:32px}}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:720px}
+th{text-align:left;color:var(--cinza);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 10px;border-bottom:2px solid var(--borda);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid #EEF0F3;vertical-align:top}
+td.num{text-align:right;white-space:nowrap;font-weight:600}
+.badge{display:inline-block;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:700;background:#E3F4EE;color:var(--verde);white-space:nowrap}
+.badge.canc,.badge.erro{background:var(--erroBg);color:var(--erro)}
+.badge.teste{background:#FFF4D6;color:#6B4A06}
+.badge.cinza{background:#EEF0F3;color:#4A5260}
+.badge.azul{background:#E6EEFB;color:#1D4ED8}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:16px}
+.filtros .campo input,.filtros .campo select{height:44px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--fundo);border-radius:14px;padding:14px 16px}
+.kpi small{display:block;font-size:13px;color:var(--cinza)}
+.kpi b{font-size:26px;font-family:'Space Grotesk',Inter,sans-serif}
+.drop{border:3px dashed var(--campo);border-radius:16px;padding:30px;text-align:center;background:#FAFBFC}
+.drop.sobre{border-color:var(--verde);background:var(--vclaro)}
+.passos3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:6px}
+.passos3>div{background:var(--fundo);border-radius:14px;padding:16px}
+.passos3 b{display:block;margin-bottom:4px}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.checks label{display:flex;align-items:center;gap:8px;padding:8px 14px;border:2px solid var(--campo);border-radius:999px;font-size:15px;font-weight:600;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--verde)}
+/* modal */
+.fundo-modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:26px;display:flex;flex-direction:column;gap:16px;max-height:90vh;overflow:auto}
+.modal h3{margin:0;font-size:23px}
+.modal .bts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.girando{width:22px;height:22px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:g 1s linear infinite}
+.girando.escuro{border-color:rgba(11,95,70,.25);border-top-color:var(--verde)}
+@keyframes g{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.girando{animation:none}}
+@media (max-width:640px){.lado{margin-left:0}.grande{font-size:32px}.wrap{padding:0 16px}.card{padding:18px}}
 </style>
 </head>
 <body>
@@ -100,173 +145,501 @@ td{padding:14px 12px;border-bottom:1px solid #EEF0F3}
   <div class="wrap topo">
     <div class="marca">
       <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></div>
-      <div><b>Emissor de Notas</b><small>Giro Contábil · NFS-e Nacional</small></div>
+      <div><b>Emissor de Notas</b><small>Alfa Contabilidade · NFS-e Nacional</small></div>
     </div>
-    <nav class="abas" aria-label="Seções">
-      <button type="button" id="abaEmitir" class="on">Emitir nota</button>
-      <button type="button" id="abaHist">Notas emitidas</button>
-    </nav>
-    <div class="modo">
-      <span>Modo:</span>
+    <div class="lado">
+      <button type="button" class="cert" id="cert" title="Certificado digital do escritório">Certificado…</button>
       <div class="seg" role="group" aria-label="Modo de emissão">
         <button type="button" class="teste on" id="mTeste">Teste</button>
         <button type="button" class="real" id="mReal">Nota real</button>
       </div>
     </div>
   </div>
+  <div class="wrap"><nav class="abas" aria-label="Seções" id="abas">
+    <button type="button" data-aba="emitir" class="on">Emitir nota</button>
+    <button type="button" data-aba="lote">Emitir em lote</button>
+    <button type="button" data-aba="notas">Notas emitidas</button>
+    <button type="button" data-aba="fechamento">Fechamento do mês</button>
+    <button type="button" data-aba="clientes">Clientes</button>
+  </nav></div>
   <div class="faixa teste" id="faixa"><div class="wrap">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
-    <span id="faixaTxt">MODO TESTE — a nota não tem valor fiscal</span>
+    <span id="faixaTxt"></span>
   </div></div>
+  <div class="demo hide" id="demo"><div class="wrap">Demonstração: nada é enviado ao governo. No computador do escritório esta mesma tela emite as notas de verdade.</div></div>
 </header>
 
 <main class="wrap">
-  <div class="grade" id="telaEmitir">
+
+<!-- ═════════ EMITIR ═════════ -->
+<section id="aba-emitir">
+  <div class="grade">
     <div class="col">
       <section class="card">
         <div class="passo"><i>1</i><h2>Quem está prestando o serviço?</h2></div>
         <div class="clientes" id="clientes"></div>
+        <div class="repetir hide" id="repetir">
+          <div><b id="repTit"></b><span id="repTxt"></span></div>
+          <button type="button" class="btn roxo" id="btnRepetir"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>Repetir para este mês</button>
+        </div>
       </section>
       <section class="card">
         <div class="passo"><i>2</i><h2>Para quem é a nota?</h2></div>
-        <div class="dica">Clientes que já receberam nota:</div>
+        <div class="dica" id="chipsDica">Clientes que já receberam nota:</div>
         <div class="chips" id="chips"></div>
         <div class="linha">
-          <div class="campo" style="flex:1 1 220px"><label for="doc">CNPJ ou CPF</label><input id="doc" type="text"></div>
-          <button type="button" class="btn-sec"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar pelo CNPJ</button>
+          <div class="campo" style="flex:1 1 220px"><label for="doc">CNPJ ou CPF</label><input id="doc" type="text" inputmode="numeric" autocomplete="off"></div>
+          <button type="button" class="btn" id="btnBuscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar pelo CNPJ</button>
         </div>
-        <div class="campo" style="margin-top:14px"><label for="nome">Nome / Razão social</label><input id="nome" type="text"><span class="mini" id="end" style="font-size:14px"></span></div>
+        <div class="campo" style="margin-top:14px"><label for="nome">Nome / Razão social</label><input id="nome" type="text" autocomplete="off"><span class="mini" id="end" style="font-size:14px"></span></div>
+        <div class="campo" style="margin-top:14px"><label for="email">E-mail do tomador <span>(opcional)</span></label><input id="email" type="email" autocomplete="off"></div>
       </section>
       <section class="card">
         <div class="passo"><i>3</i><h2>Qual o serviço e o valor?</h2></div>
         <div class="linha" style="align-items:stretch">
-          <div class="campo" style="flex:0 1 260px"><label for="valor">Valor</label><div class="valor"><span>R$</span><input id="valor" type="text" inputmode="decimal"></div></div>
-          <div class="campo" style="flex:1 1 240px"><label for="local">Local da prestação</label><select id="local" class="alto"></select></div>
-          <div class="campo" id="boxObra" style="flex:1 1 220px"><label for="obra">Código da obra (CNO)</label><input id="obra" type="text" class="alto"></div>
+          <div class="campo" style="flex:0 1 260px"><label for="valor">Valor</label><div class="valor"><span>R$</span><input id="valor" type="text" inputmode="decimal" autocomplete="off"></div></div>
+          <div class="campo" style="flex:1 1 220px"><label for="local">Local da prestação</label><select id="local" class="alto"></select></div>
+          <div class="campo" id="boxObra" style="flex:1 1 200px"><label for="obra">Código da obra (CNO)</label><input id="obra" type="text" class="alto"></div>
         </div>
         <div class="campo" style="margin-top:16px"><label for="desc">Descrição do serviço <span>(o mês já vem preenchido)</span></label><textarea id="desc" rows="3"></textarea></div>
       </section>
     </div>
 
     <aside>
-      <div class="card resumo" id="resumo">
+      <div class="card" id="resumo" style="display:flex;flex-direction:column;gap:16px">
         <div class="rotulo">Confira antes de emitir</div>
-        <div><div class="mini" style="font-size:14px">Valor da nota</div><div class="grande display">R$ <span id="rValor"></span></div></div>
+        <div><div class="mini" style="font-size:14px">Valor da nota</div><div class="grande disp">R$ <span id="rValor">0,00</span></div></div>
         <div class="itens">
-          <div><div class="mini">De (prestador)</div><div id="rPrest"></div></div>
-          <div><div class="mini">Para (tomador)</div><div id="rTom"></div></div>
-          <div><div class="mini">Serviço</div><div id="rServ"></div></div>
+          <div><div class="mini">De (prestador)</div><div id="rPrest">—</div></div>
+          <div><div class="mini">Para (tomador)</div><div id="rTom">—</div></div>
+          <div><div class="mini">Serviço</div><div id="rServ">—</div></div>
         </div>
         <div class="dois">
-          <div><small>Simples Nacional</small><b id="rSimples"></b></div>
+          <div><small>Simples Nacional</small><b id="rSimples">—</b></div>
           <div><small>ISS</small><b>Não retido</b></div>
         </div>
+        <div id="confere" class="confere ok">Conferindo…</div>
         <button type="button" class="btn-emitir" id="btnEmitir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span id="btnTxt">Emitir nota de teste</span></button>
-        <div class="mini" style="text-align:center">Vai pelo certificado do escritório, com procuração do cliente.</div>
+        <div class="mini" style="text-align:center">Vai pelo certificado do escritório, com procuração do cliente. Se o portal estiver instável, pode tentar de novo: a nota não sai duplicada.</div>
       </div>
-
-      <div class="card resumo ok hide" id="sucesso">
-        <div class="selo"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0B5F46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <div class="display" style="font-size:26px;font-weight:700">Nota emitida!</div>
-        <div style="font-size:16px;color:#3B4250">Nota nº <strong id="sNum"></strong> · R$ <span id="sValor"></span><br><span id="sTom"></span></div>
-        <div class="mini" style="font-size:12px;word-break:break-all">Chave: <span id="sChave"></span></div>
-        <div class="acoes">
-          <button type="button" class="p1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Abrir PDF</button>
-          <button type="button" class="p2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Enviar por e-mail ao cliente</button>
-          <button type="button" class="p3" id="btnNova">Emitir outra nota</button>
-        </div>
-      </div>
+      <div class="card resultado hide" id="resultado"></div>
     </aside>
   </div>
+</section>
 
-  <section class="card hide" id="telaHist">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px">
-      <h2 style="margin:0;font-size:24px">Notas emitidas</h2>
-      <span class="mini" style="font-size:15px">novembro/2026</span>
-      <button type="button" class="tb" style="margin-left:auto;height:44px;font-size:15px">Abrir pasta das notas</button>
+<!-- ═════════ LOTE ═════════ -->
+<section id="aba-lote" class="hide">
+  <div class="card">
+    <h2 class="tit">Emitir várias notas de uma vez</h2>
+    <p class="sub">Preencha uma planilha com uma nota por linha. O robô confere tudo antes, mostra o que está certo e só emite depois que você confirmar.</p>
+    <div class="passos3" style="margin-top:18px">
+      <div><b>1. Baixe o modelo</b><span class="mini" style="font-size:14px">Já vem com os clientes e as últimas notas de exemplo.</span><div style="margin-top:12px"><a class="btn peq" id="btnModelo" href="#">Baixar planilha modelo</a></div></div>
+      <div><b>2. Preencha e salve</b><span class="mini" style="font-size:14px">Cliente, CNPJ do tomador, valor. Descrição vazia usa a padrão, com o mês.</span></div>
+      <div><b>3. Envie aqui</b><span class="mini" style="font-size:14px">Confira a prévia e clique em emitir. Uma falha não trava as outras.</span></div>
     </div>
+    <label class="drop" id="drop" style="display:block;margin-top:18px">
+      <input type="file" id="arquivo" accept=".xlsx" class="hide">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0B5F46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>
+      <div style="font-weight:700;font-size:18px;margin-top:8px">Clique para escolher a planilha</div>
+      <div class="mini" style="font-size:14px">ou arraste o arquivo .xlsx para cá</div>
+    </label>
+  </div>
+  <div class="card hide" id="loteBox" style="margin-top:20px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+      <h2 class="tit" id="loteTit">Prévia</h2>
+      <span id="loteResumo" class="sub" style="margin:0"></span>
+      <button type="button" class="btn cheio" id="btnLote" style="margin-left:auto">Emitir notas</button>
+    </div>
+    <div class="tabela" style="margin-top:14px"><table>
+      <thead><tr><th>Linha</th><th>Prestador</th><th>Tomador</th><th style="text-align:right">Valor</th><th>Descrição</th><th>Situação</th></tr></thead>
+      <tbody id="loteLinhas"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ═════════ NOTAS ═════════ -->
+<section id="aba-notas" class="hide">
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px">
+      <h2 class="tit">Notas emitidas</h2>
+      <button type="button" class="btn peq neutro" id="btnPasta" style="margin-left:auto">Abrir pasta das notas</button>
+    </div>
+    <div class="filtros">
+      <div class="campo" style="flex:1 1 240px"><label for="fCli">Prestador</label><select id="fCli"></select></div>
+      <div class="campo" style="flex:0 1 180px"><label for="fMes">Mês</label><input id="fMes" type="month"></div>
+      <div class="campo" style="flex:1 1 220px"><label for="fBusca">Procurar tomador</label><input id="fBusca" type="search" placeholder="nome ou CNPJ"></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;height:44px"><input type="checkbox" id="fTeste" style="width:20px;height:20px;accent-color:#0B5F46"> Mostrar notas de teste</label>
+    </div>
+    <div class="kpis" id="notasKpis"></div>
     <div class="tabela"><table>
       <thead><tr><th>Data</th><th>Nº</th><th>Prestador</th><th>Tomador</th><th style="text-align:right">Valor</th><th>Situação</th><th></th></tr></thead>
-      <tbody id="hist"></tbody>
+      <tbody id="notasLinhas"></tbody>
     </table></div>
-  </section>
+  </div>
+</section>
+
+<!-- ═════════ FECHAMENTO ═════════ -->
+<section id="aba-fechamento" class="hide">
+  <div class="card">
+    <h2 class="tit">Fechamento do mês</h2>
+    <p class="sub">Busca no sistema nacional todas as notas <b>emitidas e recebidas</b> de cada cliente (inclusive as feitas fora do robô) e junta tudo num arquivo .zip com os XMLs e uma planilha Excel.</p>
+    <div class="linha" style="margin-top:18px">
+      <div class="campo" style="flex:0 1 220px"><label for="fecMes">Mês de competência</label><input id="fecMes" type="month"></div>
+      <button type="button" class="btn cheio" id="btnFec" style="height:52px">Gerar fechamento</button>
+    </div>
+    <div style="margin-top:16px"><div class="mini" style="font-size:14px;margin-bottom:8px">Clientes:</div><div class="checks" id="fecClis"></div></div>
+  </div>
+  <div class="card hide" id="fecBox" style="margin-top:20px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+      <h2 class="tit" id="fecTit"></h2>
+      <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn cheio peq" id="fecZip" href="#">Baixar .zip (XMLs + Excel)</a>
+        <a class="btn peq" id="fecXlsx" href="#">Baixar só o Excel</a>
+      </div>
+    </div>
+    <div class="kpis" id="fecKpis"></div>
+    <div id="fecSinc" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px"></div>
+    <div class="tabela"><table>
+      <thead><tr><th>Cliente</th><th>Tipo</th><th>Nº</th><th>Competência</th><th>Outra parte</th><th style="text-align:right">Valor</th><th>Situação</th></tr></thead>
+      <tbody id="fecLinhas"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ═════════ CLIENTES ═════════ -->
+<section id="aba-clientes" class="hide">
+  <div class="card" style="margin-bottom:20px">
+    <h2 class="tit">Certificado do escritório</h2>
+    <div id="certInfo" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2 class="tit">Clientes cadastrados</h2>
+    <p class="sub">Dados copiados das notas reais de cada cliente. Para incluir um cliente novo, mande o XML de uma nota dele.</p>
+    <div class="tabela" style="margin-top:14px"><table>
+      <thead><tr><th>Cliente</th><th>CNPJ</th><th>Cidade</th><th>Serviço</th><th>NBS</th><th>% Simples</th><th>Insc. municipal</th><th>Situação</th></tr></thead>
+      <tbody id="cliLinhas"></tbody>
+    </table></div>
+  </div>
+</section>
 </main>
 
+<div class="fundo-modal hide" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTit"><div class="modal" id="modalCorpo"></div></div>
+
+<script src="demo.js"></script>
 <script>
-const CLIENTES = [
-  { apelido:'Giro Contábil', nome:'GIRO CONTABIL - SERVICOS CONTABEIS LTDA', cnpj:'22.674.871/0001-23', servico:'17.19.01 · Contabilidade', simples:'10,92%', local:'Assis / SP', obra:null,
-    desc:'SERVIÇOS PRESTADOS REFERENTE AO MÊS: 11/2026',
-    toms:[ { nome:'WONDER EMPREENDIMENTOS IMOBILIARIOS SPE LTDA', doc:'36.042.394/0001-98', end:'Rua José de Alencar, 265 · Vila Xavier · Assis/SP', valor:'810,00' },
-           { nome:'BTA SOLUCOES EM TECNOLOGIA LTDA', doc:'28.678.567/0001-30', end:'Rua João Flauzino Pereira, 20 · Vila São Cristóvão · Assis/SP', valor:'500,00' } ] },
-  { apelido:'Gessoaço', nome:'GESSOACO SERVICOS DE ACABAMENTO EM GESSO LTDA', cnpj:'22.647.014/0001-34', servico:'07.06.02 · Gesso e revestimentos', simples:'8,17%', local:'Assis / SP', obra:'90.017.85416/74',
-    desc:'Prestação de serviços especializados de revestimento com gesso liso no Residencial Atacama, Ouro Verde, Assis/SP.',
-    toms:[ { nome:'DUACO EMPREENDIMENTOS E ADMINISTRACAO DE IMOVEIS LTDA', doc:'04.811.182/0001-31', end:'Av. do Manganês, 451, Sala 03 · Distrito Industrial · Assis/SP', valor:'17.863,80' } ] },
-  { apelido:'Brencon Engenharia', nome:'BRENCON ENGENHARIA E CONSTRUCAO CIVIL LTDA', cnpj:'23.663.759/0001-50', servico:'07.01.01 · Engenharia', simples:'8,44%', local:'Guarulhos / SP', locais:['Guarulhos / SP','São Bernardo do Campo / SP','Assis / SP'], obra:null,
-    desc:'PRESTAÇÃO DE SERVIÇOS DE ENGENHARIA NAS OBRAS DE GUARULHOS REF. 11/2026.',
-    toms:[ { nome:'ECR SERVICOS E CONSULTORIA DE ENGENHARIA E TECNOLOGIA LTDA', doc:'42.161.372/0001-40', end:'Rua Bela Cintra, 1200 · Consolação · São Paulo/SP', valor:'12.657,43' } ] },
-  { apelido:'Avanzi', nome:'AVANZI INTERMEDIACOES LTDA', cnpj:'55.077.369/0001-94', servico:'17.03.03 · Organização administrativa', simples:'6,00%', local:'Assis / SP', obra:null,
-    desc:'Serviços prestados ref. 11/2026',
-    toms:[ { nome:'SUPREMA VEICULOS E PECAS LTDA', doc:'47.533.625/0001-82', end:'Av. Rui Barbosa, 3018 · Jardim Paulista · Assis/SP', valor:'13.234,90' } ] },
-  { apelido:'Cemaq', nome:'CEMAQ APOIO EMPRESARIAL LTDA', cnpj:'23.391.010/0001-09', servico:'17.03.01 · Organização técnica', simples:'8,31%', local:'Assis / SP', obra:null,
-    desc:'SERVIÇOS PRESTADOS REF. 11/2026',
-    toms:[ { nome:'DUACO EMPREENDIMENTOS E ADMINISTRACAO DE IMOVEIS LTDA', doc:'04.811.182/0001-31', end:'Av. do Manganês, 451, Sala 03 · Distrito Industrial · Assis/SP', valor:'24.419,00' } ] }
-];
-const HIST = [
-  ['30/11 14:15','1','Avanzi','Suprema Veículos','13.234,90','Emitida'],
-  ['30/11 14:12','1','Cemaq','Duaço Empreend.','24.419,00','Emitida'],
-  ['30/11 14:10','1','Brencon','ECR Engenharia','12.657,43','Emitida'],
-  ['30/11 14:08','1','Gessoaço','Duaço Empreend.','17.863,80','Emitida'],
-  ['30/11 14:02','2','Giro Contábil','BTA Soluções','500,00','Cancelada']
-];
-const st = { cli:0, tom:0, real:false };
+"use strict";
 const $ = (id) => document.getElementById(id);
-const check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const dig = (s) => String(s ?? "").replace(/\D/g, "");
+const fmtDoc = (d) => { d = dig(d); return d.length === 14 ? d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, "$1.$2.$3/$4-$5") : d.length === 11 ? d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4") : d; };
+const num = (v) => { let s = String(v ?? "").replace("R$", "").trim(); if (s.includes(",")) s = s.replace(/\./g, "").replace(",", "."); const n = parseFloat(s); return isNaN(n) ? 0 : n; };
+const brl = (n) => Number(n || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ICON_OK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const ICON_ALERTA = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
+const ICON_DOC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
 
-function emitida(on){ $('resumo').classList.toggle('hide', on); $('sucesso').classList.toggle('hide', !on); }
+let DEMO = false;
+const S = { amb: "homologacao", clientes: [], cert: {}, cli: null, tomEnd: null, lote: null, notas: [] };
 
-function render(){
-  const c = CLIENTES[st.cli], t = c.toms[Math.min(st.tom, c.toms.length-1)];
-  $('clientes').innerHTML = CLIENTES.map((x,i) =>
-    `<button type="button" class="cli${i===st.cli?' on':''}" data-i="${i}"><b>${esc(x.apelido)}</b><small>${esc(x.cnpj)}</small><em>${check}Procuração ativa</em></button>`).join('');
-  $('chips').innerHTML = c.toms.map((x,i) =>
-    `<button type="button" class="chip${i===st.tom?' on':''}" data-t="${i}">${esc(x.nome)}</button>`).join('');
-  $('doc').value = t.doc; $('nome').value = t.nome; $('end').textContent = t.end;
-  $('valor').value = t.valor; $('desc').value = c.desc;
-  $('local').innerHTML = (c.locais || [c.local]).map((l) => `<option${l===c.local?' selected':''}>${esc(l)}</option>`).join('');
-  $('boxObra').classList.toggle('hide', !c.obra); $('obra').value = c.obra || '';
-  resumo();
+/* ── comunicação com o robô (ou com a demonstração) ── */
+async function api(caminho, corpo, metodo) {
+  if (DEMO) return window.DEMO_API(caminho, corpo, S);
+  const opt = { method: metodo || (corpo ? "POST" : "GET"), headers: {} };
+  if (corpo instanceof FormData) opt.body = corpo;
+  else if (corpo) { opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(corpo); }
+  const r = await fetch(caminho, opt);
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.mensagem || "erro");
+  return j;
 }
-function resumo(){
-  const c = CLIENTES[st.cli];
-  $('rValor').textContent = $('valor').value; $('rPrest').textContent = c.nome; $('rTom').textContent = $('nome').value;
-  $('rServ').textContent = c.servico; $('rSimples').textContent = c.simples;
+const urlArquivo = (p, baixar) => DEMO ? "#" : "/api/arquivo?p=" + encodeURIComponent(p) + (baixar ? "&baixar=1" : "");
+
+/* ── modal ── */
+function modal(html) { $("modalCorpo").innerHTML = html; $("modal").classList.remove("hide"); const f = $("modalCorpo").querySelector("input,textarea,button"); if (f) f.focus(); }
+function fechaModal() { $("modal").classList.add("hide"); }
+$("modal").addEventListener("click", (e) => { if (e.target.id === "modal" || e.target.closest("[data-fechar]")) fechaModal(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("modal").classList.contains("hide")) fechaModal(); });
+function confirmar(titulo, texto, botao, perigo) {
+  return new Promise((res) => {
+    modal(`<h3 id="modalTit">${esc(titulo)}</h3><div style="font-size:16px;line-height:1.5">${texto}</div>
+      <div class="bts"><button type="button" class="btn neutro" data-fechar>Voltar</button>
+      <button type="button" class="btn cheio" id="mOk" style="${perigo ? "background:#B42318;border-color:#B42318" : ""}">${esc(botao)}</button></div>`);
+    $("mOk").onclick = () => { fechaModal(); res(true); };
+    $("modal").addEventListener("click", function f(e) { if (e.target.id === "modal" || e.target.closest("[data-fechar]")) { $("modal").removeEventListener("click", f); res(false); } });
+  });
 }
-function modo(real){
-  st.real = real;
-  $('mTeste').classList.toggle('on', !real); $('mReal').classList.toggle('on', real);
-  $('faixa').className = 'faixa ' + (real ? 'real' : 'teste');
-  $('faixaTxt').textContent = real ? 'NOTA REAL — tem valor fiscal e vai para o cliente' : 'MODO TESTE — a nota não tem valor fiscal';
-  $('btnEmitir').classList.toggle('real', real);
-  $('btnTxt').textContent = real ? 'Emitir nota REAL' : 'Emitir nota de teste';
+
+/* ── topo: modo, certificado, abas ── */
+function pintaModo() {
+  const real = S.amb === "producao";
+  $("mTeste").classList.toggle("on", !real); $("mReal").classList.toggle("on", real);
+  $("faixa").className = "faixa " + (real ? "real" : "teste");
+  $("faixaTxt").textContent = real ? "NOTA REAL — tem valor fiscal e vai para o cliente" : "MODO TESTE — as notas não têm valor fiscal (ambiente de testes do governo)";
+  $("btnEmitir").classList.toggle("real", real);
+  $("btnTxt").textContent = real ? "Emitir nota REAL" : "Emitir nota de teste";
 }
-function aba(hist){
-  $('abaEmitir').classList.toggle('on', !hist); $('abaHist').classList.toggle('on', hist);
-  $('telaEmitir').classList.toggle('hide', hist); $('telaHist').classList.toggle('hide', !hist);
+async function trocaModo(amb) {
+  if (amb === S.amb) return;
+  if (amb === "producao" && !(await confirmar("Passar para NOTA REAL?", "A partir de agora as notas emitidas terão <b>valor fiscal</b> e irão para os clientes.", "Sim, nota real", true))) return;
+  await api("/api/ambiente", { ambiente: amb }); S.amb = amb; pintaModo(); conferirLogo();
 }
-$('clientes').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b){ st.cli = +b.dataset.i; st.tom = 0; emitida(false); render(); } });
-$('chips').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b){ st.tom = +b.dataset.t; emitida(false); render(); } });
-['valor','nome'].forEach((id) => $(id).addEventListener('input', resumo));
-$('mTeste').onclick = () => modo(false); $('mReal').onclick = () => modo(true);
-$('abaEmitir').onclick = () => aba(false); $('abaHist').onclick = () => aba(true);
-$('btnEmitir').onclick = () => {
-  $('sNum').textContent = st.real ? '185' : '3'; $('sValor').textContent = $('valor').value; $('sTom').textContent = $('nome').value;
-  $('sChave').textContent = st.real ? '35040082222674871000123000000000018526120000000000' : '35040082222674871000123000000000000326112412345174';
-  emitida(true);
+$("mTeste").onclick = () => trocaModo("homologacao"); $("mReal").onclick = () => trocaModo("producao");
+function pintaCert() {
+  const c = S.cert, el = $("cert");
+  el.className = "cert" + (c.ok && !c.alerta ? "" : " ruim");
+  el.innerHTML = (c.ok ? ICON_OK : ICON_ALERTA) + " " + esc(c.ok ? `Certificado até ${c.validade}` : "Certificado: atenção");
+  $("certInfo").innerHTML = c.ok
+    ? `<div class="kpis" style="margin:0"><div class="kpi"><small>Titular</small><b style="font-size:18px">${esc(c.titular)}</b></div><div class="kpi"><small>Válido até</small><b>${esc(c.validade)}</b></div><div class="kpi"><small>Faltam</small><b>${c.dias} dias</b></div></div>${c.alerta ? '<p class="confere mal" style="margin-top:12px">Vence em menos de 30 dias — providencie a renovação.</p>' : ""}`
+    : `<p class="confere mal">${esc(c.msg || "Certificado não configurado.")}</p>${c.pedir_senha ? '<button type="button" class="btn cheio" id="btnSenha" style="margin-top:12px">Cadastrar senha do certificado</button>' : ""}`;
+  const b = $("btnSenha"); if (b) b.onclick = pedirSenha;
+}
+function pedirSenha() {
+  modal(`<h3 id="modalTit">Senha do certificado</h3><p style="margin:0">Fica guardada no próprio Windows, não em arquivo.</p>
+    <div class="campo"><label for="mSenha">Senha</label><input id="mSenha" type="password"></div><div id="mErr" class="mini" style="color:#A1271B"></div>
+    <div class="bts"><button type="button" class="btn neutro" data-fechar>Cancelar</button><button type="button" class="btn cheio" id="mSalvar">Salvar</button></div>`);
+  $("mSalvar").onclick = async () => { try { const r = await api("/api/senha", { senha: $("mSenha").value }); S.cert = r.certificado; pintaCert(); fechaModal(); } catch (e) { $("mErr").textContent = e.message; } };
+}
+$("cert").onclick = () => mostraAba("clientes");
+function mostraAba(n) {
+  document.querySelectorAll("#abas button").forEach((b) => b.classList.toggle("on", b.dataset.aba === n));
+  ["emitir", "lote", "notas", "fechamento", "clientes"].forEach((a) => $("aba-" + a).classList.toggle("hide", a !== n));
+  if (n === "notas") carregaNotas();
+}
+$("abas").addEventListener("click", (e) => { const b = e.target.closest("[data-aba]"); if (b) mostraAba(b.dataset.aba); });
+
+/* ── EMITIR ── */
+function pintaClientes() {
+  $("clientes").innerHTML = S.clientes.map((c, i) => {
+    const pend = c.pendencias.length;
+    return `<button type="button" class="cli${S.cli === i ? " on" : ""}" data-i="${i}"><b>${esc(c.apelido || c.nome)}</b><small>${esc(c.cnpj_fmt)}</small>
+      <em class="${pend ? "pend" : ""}">${pend ? ICON_ALERTA + "Falta: " + esc(c.pendencias.join(", ")) : ICON_OK + "Pronto para emitir"}</em></button>`;
+  }).join("");
+}
+function cliAtual() { return S.cli == null ? null : S.clientes[S.cli]; }
+function escolheCliente(i) {
+  S.cli = i; const c = cliAtual(); pintaClientes(); fechaResultado();
+  const toms = c.tomadores || [];
+  $("chipsDica").classList.toggle("hide", !toms.length);
+  $("chips").innerHTML = toms.map((t, k) => `<button type="button" class="chip" data-t="${k}">${esc(t.nome)}</button>`).join("");
+  const locais = c.locais || { [c.local_nome || "Padrão do cadastro"]: c.local_prestacao_ibge };
+  $("local").innerHTML = Object.entries(locais).map(([n, v]) => `<option value="${esc(v)}"${v === c.local_prestacao_ibge ? " selected" : ""}>${esc(n)}</option>`).join("");
+  $("boxObra").classList.toggle("hide", !c.cObra && !/^07|^1414/.test(c.cTribNac || ""));
+  $("obra").value = c.cObra || "";
+  $("desc").value = c.descricao_hoje || "";
+  if (toms.length) preencheTomador(toms[0], 0); else preencheTomador({}, -1);
+  if (toms.length && toms[0].ultimo_valor) $("valor").value = toms[0].ultimo_valor; else $("valor").value = "";
+  const u = c.ultima;
+  $("repetir").classList.toggle("hide", !u);
+  if (u) { $("repTit").textContent = `Última nota: nº ${u.numero} · ${u.de}`; $("repTxt").textContent = `${u.tomador.nome || "consumidor"} · R$ ${u.valor}`; }
+  resumo(); conferirLogo();
+}
+function preencheTomador(t, k) {
+  document.querySelectorAll("#chips .chip").forEach((b) => b.classList.toggle("on", +b.dataset.t === k));
+  $("doc").value = t.cpf_cnpj ? fmtDoc(t.cpf_cnpj) : ""; $("nome").value = t.nome || ""; $("email").value = t.email || "";
+  S.tomEnd = t.endereco || null;
+  const e = t.endereco; $("end").textContent = e ? `${e.logradouro || ""}, ${e.numero || ""} · ${e.bairro || ""} · CEP ${e.cep || ""}` : "";
+}
+$("clientes").addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) escolheCliente(+b.dataset.i); });
+$("chips").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const t = cliAtual().tomadores[+b.dataset.t]; preencheTomador(t, +b.dataset.t); if (t.ultimo_valor) $("valor").value = t.ultimo_valor; resumo(); conferirLogo(); });
+$("btnRepetir").onclick = () => {
+  const u = cliAtual().ultima; if (!u) return;
+  const k = (cliAtual().tomadores || []).findIndex((t) => t.cpf_cnpj === u.tomador.cpf_cnpj);
+  preencheTomador(k >= 0 ? cliAtual().tomadores[k] : u.tomador, k);
+  $("valor").value = u.valor; $("desc").value = u.descricao; if (u.obra) $("obra").value = u.obra;
+  if (u.local) $("local").value = u.local;
+  resumo(); conferirLogo(); $("btnEmitir").focus();
 };
-$('btnNova').onclick = () => { emitida(false); render(); };
-$('hist').innerHTML = HIST.map((h) => `<tr><td style="white-space:nowrap">${h[0]}</td><td style="font-weight:700">${h[1]}</td><td>${esc(h[2])}</td><td>${esc(h[3])}</td><td style="text-align:right;font-weight:600;white-space:nowrap">R$ ${h[4]}</td><td><span class="badge${h[5]==='Cancelada'?' canc':''}">${h[5]}</span></td><td style="white-space:nowrap;text-align:right"><button type="button" class="tb">PDF</button> <button type="button" class="tb x">Cancelar</button></td></tr>`).join('');
-render();
+$("btnBuscar").onclick = async () => {
+  const d = dig($("doc").value); if (d.length !== 14) { $("end").textContent = "Digite um CNPJ com 14 números."; return; }
+  $("end").textContent = "Buscando…";
+  try { const r = await api("/api/cnpj/" + d); preencheTomador(r.tomador, -1); $("end").textContent = ($("end").textContent || "") + (r.tomador.municipio ? " · " + r.tomador.municipio : ""); resumo(); conferirLogo(); }
+  catch (e) { $("end").textContent = "Não encontrei esse CNPJ."; }
+};
+["valor", "nome", "doc", "desc", "obra", "local", "email"].forEach((id) => $(id).addEventListener("input", () => { resumo(); conferirLogo(); }));
+$("doc").addEventListener("blur", () => { $("doc").value = fmtDoc($("doc").value); });
+function corpoNota() {
+  const c = cliAtual(); const doc = dig($("doc").value);
+  const tom = doc ? { cpf_cnpj: doc, nome: $("nome").value.trim(), email: $("email").value.trim(), endereco: S.tomEnd || undefined } : null;
+  return { cliente_id: c.id, ambiente: S.amb, tomador: tom, valor: $("valor").value.trim(), descricao: $("desc").value.trim(),
+           local: $("local").value, obra: $("boxObra").classList.contains("hide") ? null : $("obra").value.trim() };
+}
+function resumo() {
+  const c = cliAtual();
+  $("rValor").textContent = brl(num($("valor").value));
+  $("rPrest").textContent = c ? c.nome : "—"; $("rTom").textContent = $("nome").value || (dig($("doc").value) ? "(sem nome)" : "Consumidor não identificado");
+  $("rServ").textContent = c ? `${(c.cTribNac || "").replace(/(\d\d)(\d\d)(\d\d)/, "$1.$2.$3")} · ${c.servico_nome || ""}` : "—";
+  $("rSimples").textContent = c && c.pTotTribSN ? String(c.pTotTribSN).replace(".", ",") + "%" : "—";
+}
+let tConf = null, conferido = [];
+function conferirLogo() { clearTimeout(tConf); tConf = setTimeout(conferirAgora, 350); }
+async function conferirAgora() {
+  const box = $("confere"); const c = cliAtual();
+  if (!c) { box.className = "confere mal"; box.innerHTML = "Escolha quem está prestando o serviço."; $("btnEmitir").disabled = true; return; }
+  try { const r = await api("/api/conferir", corpoNota()); conferido = r.problemas; }
+  catch (e) { conferido = [e.message]; }
+  if (!conferido.length) { box.className = "confere ok"; box.innerHTML = ICON_OK + " Tudo certo para emitir"; }
+  else { box.className = "confere mal"; box.innerHTML = "<b>Antes de emitir:</b><ul>" + conferido.map((p) => `<li>${esc(p)}</li>`).join("") + "</ul>"; }
+  $("btnEmitir").disabled = conferido.length > 0;
+}
+function fechaResultado() { $("resultado").classList.add("hide"); $("resumo").classList.remove("hide"); }
+$("btnEmitir").onclick = async () => {
+  const c = cliAtual(); const corpo = corpoNota();
+  if (S.amb === "producao" && !(await confirmar("Emitir nota REAL?", `<b>${esc(c.nome)}</b> → ${esc(corpo.tomador ? corpo.tomador.nome : "consumidor")}<br>Valor: <b>R$ ${brl(num(corpo.valor))}</b>`, "Emitir nota real", true))) return;
+  const b = $("btnEmitir"); b.disabled = true; b.innerHTML = '<span class="girando"></span> Enviando ao sistema nacional…';
+  let r;
+  try { r = (await api("/api/emitir", corpo)).resultado; } catch (e) { r = { ok: false, mensagem: e.message }; }
+  b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span id="btnTxt"></span>'; pintaModo(); b.disabled = false;
+  const box = $("resultado"); box.classList.remove("hide");
+  if (r.ok) {
+    $("resumo").classList.add("hide"); box.className = "card resultado ok";
+    box.innerHTML = `<div class="selo"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0B5F46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <div class="disp" style="font-size:26px;font-weight:700">${esc(r.mensagem.split(" (")[0])}</div>
+      <div style="font-size:16px;color:#3B4250">Nota nº <strong>${esc(r.numero)}</strong> · R$ ${brl(num(corpo.valor))}<br>${esc(corpo.tomador ? corpo.tomador.nome : "")}</div>
+      ${S.amb !== "producao" ? '<span class="badge teste">Nota de teste — sem valor fiscal</span>' : ""}
+      <div class="mini" style="font-size:12px;word-break:break-all">Chave: ${esc(r.chave)}</div>
+      <div class="acoes">
+        <a class="btn cheio" href="${urlArquivo(r.pdf)}" target="_blank" rel="noopener">${ICON_DOC} Abrir PDF</a>
+        <a class="btn" href="${urlArquivo(r.xml, 1)}">Baixar XML</a>
+        <button type="button" class="btn neutro" id="btnNova">Emitir outra nota</button>
+      </div>`;
+    $("btnNova").onclick = () => { fechaResultado(); recarregaEstado(); };
+    recarregaEstado(true);
+  } else {
+    box.className = "card resultado mal";
+    box.innerHTML = `<div style="display:flex;gap:10px;align-items:center;color:#A1271B;font-weight:700;font-size:19px">${ICON_ALERTA} Nota NÃO emitida</div><pre class="msg">${esc(r.mensagem)}</pre><button type="button" class="btn neutro" id="btnFecha">Entendi</button>`;
+    $("btnFecha").onclick = () => box.classList.add("hide");
+  }
+};
+
+/* ── LOTE ── */
+$("btnModelo").onclick = (e) => { if (DEMO) { e.preventDefault(); alert("Na demonstração a planilha não é baixada. No escritório ela vem preenchida com os clientes."); } };
+const drop = $("drop");
+["dragover", "dragenter"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("sobre"); }));
+["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove("sobre")));
+drop.addEventListener("click", (e) => { if (DEMO) { e.preventDefault(); enviaPlanilha(new Blob(["demo"])); } });
+drop.addEventListener("drop", (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) enviaPlanilha(e.dataTransfer.files[0]); });
+$("arquivo").addEventListener("change", () => { if ($("arquivo").files[0]) enviaPlanilha($("arquivo").files[0]); });
+async function enviaPlanilha(f) {
+  const fd = new FormData(); fd.append("planilha", f); fd.append("ambiente", S.amb);
+  $("loteBox").classList.remove("hide"); $("loteLinhas").innerHTML = '<tr><td colspan="6"><span class="girando escuro"></span> Conferindo…</td></tr>';
+  try { S.lote = (await api("/api/lote/conferir", fd)).linhas; pintaLote(false); }
+  catch (e) { $("loteLinhas").innerHTML = `<tr><td colspan="6">${esc(e.message)}</td></tr>`; }
+  $("arquivo").value = "";
+}
+function pintaLote(emitido) {
+  const L = S.lote; const ok = L.filter((l) => l.ok);
+  $("loteTit").textContent = emitido ? "Resultado" : "Prévia — confira antes de emitir";
+  const total = ok.reduce((s, l) => s + num(l.valor), 0);
+  $("loteResumo").textContent = emitido
+    ? `${L.filter((l) => l.resultado === "emitida").length} emitidas · ${L.filter((l) => l.resultado === "erro").length} com erro · ${L.filter((l) => l.resultado === "pulada").length} puladas`
+    : `${ok.length} de ${L.length} prontas · total R$ ${brl(total)}`;
+  const b = $("btnLote"); b.classList.toggle("hide", emitido || !ok.length);
+  b.textContent = `Emitir ${ok.length} nota${ok.length > 1 ? "s" : ""}` + (S.amb === "producao" ? " REAIS" : " de teste");
+  b.style.background = S.amb === "producao" ? "#B42318" : ""; b.style.borderColor = S.amb === "producao" ? "#B42318" : "";
+  $("loteLinhas").innerHTML = L.map((l) => {
+    let sit;
+    if (emitido) sit = l.resultado === "emitida" ? `<span class="badge">Nº ${esc(l.numero)}</span>` : l.resultado === "erro" ? `<span class="badge erro">Erro</span><div class="mini" style="white-space:pre-wrap;margin-top:4px">${esc(l.mensagem)}</div>` : '<span class="badge cinza">Pulada</span>';
+    else sit = l.ok ? '<span class="badge">Pronta</span>' : `<span class="badge erro">Corrigir</span><div class="mini" style="margin-top:4px">${l.problemas.map(esc).join("<br>")}</div>`;
+    return `<tr><td>${l.linha}</td><td>${esc(l.cliente || l.cliente_txt)}</td><td>${esc(l.tomador ? l.tomador.nome : "—")}<div class="mini">${esc(l.tomador ? fmtDoc(l.tomador.cpf_cnpj) : "")}</div></td>
+      <td class="num">R$ ${esc(l.valor ? brl(num(l.valor)) : "—")}</td><td style="max-width:320px"><div class="mini" style="font-size:13px">${esc((l.descricao || "").slice(0, 110))}</div></td><td>${sit}</td></tr>`;
+  }).join("");
+}
+$("btnLote").onclick = async () => {
+  const ok = S.lote.filter((l) => l.ok);
+  if (!(await confirmar(`Emitir ${ok.length} notas?`, `${S.amb === "producao" ? "<b>Notas REAIS, com valor fiscal.</b><br>" : "Notas de teste, sem valor fiscal.<br>"}Total: <b>R$ ${brl(ok.reduce((s, l) => s + num(l.valor), 0))}</b>`, "Emitir agora", S.amb === "producao"))) return;
+  const b = $("btnLote"); b.disabled = true; b.innerHTML = '<span class="girando"></span> Emitindo… não feche esta tela';
+  try { S.lote = (await api("/api/lote/emitir", { linhas: S.lote, ambiente: S.amb })).linhas; pintaLote(true); recarregaEstado(true); }
+  catch (e) { alert(e.message); }
+  b.disabled = false;
+};
+
+/* ── NOTAS ── */
+async function carregaNotas() {
+  try { S.notas = (await api("/api/historico")).notas; } catch (e) { S.notas = []; }
+  pintaNotas();
+}
+function pintaNotas() {
+  const cli = $("fCli").value, mes = $("fMes").value, q = $("fBusca").value.trim().toLowerCase(), teste = $("fTeste").checked;
+  const L = S.notas.filter((n) => (teste || n.ambiente === "producao") && (!cli || n.cliente_id === cli)
+    && (!mes || (n.data || "").slice(3, 10) === mes.slice(5) + "/" + mes.slice(0, 4))
+    && (!q || (n.tomador || "").toLowerCase().includes(q) || (n.tomador_doc || "").includes(dig(q) || "§")));
+  const val = L.filter((n) => n.situacao !== "cancelada");
+  $("notasKpis").innerHTML = `<div class="kpi"><small>Notas</small><b>${val.length}</b></div><div class="kpi"><small>Valor total</small><b>R$ ${brl(val.reduce((s, n) => s + num(n.valor), 0))}</b></div><div class="kpi"><small>Canceladas</small><b>${L.length - val.length}</b></div>`;
+  $("notasLinhas").innerHTML = L.length ? L.map((n) => {
+    const canc = n.situacao === "cancelada";
+    return `<tr><td style="white-space:nowrap">${esc(n.data)}${n.ambiente !== "producao" ? '<div><span class="badge teste" style="margin-top:4px">teste</span></div>' : ""}</td>
+      <td style="font-weight:700">${esc(n.numero)}</td><td>${esc(n.cliente)}</td><td>${esc(n.tomador)}<div class="mini">${esc(fmtDoc(n.tomador_doc || ""))}</div></td>
+      <td class="num">R$ ${brl(num(n.valor))}</td><td><span class="badge${canc ? " canc" : ""}">${canc ? "Cancelada" : "Emitida"}</span></td>
+      <td style="white-space:nowrap;text-align:right"><a class="btn peq neutro" href="${urlArquivo(n.pdf)}" target="_blank" rel="noopener">PDF</a>
+      ${canc ? "" : `<button type="button" class="btn peq perigo" data-canc="${esc(n.chave)}">Cancelar</button>`}</td></tr>`;
+  }).join("") : '<tr><td colspan="7" class="mini" style="padding:24px">Nenhuma nota com esses filtros.</td></tr>';
+}
+["fCli", "fMes", "fBusca", "fTeste"].forEach((id) => $(id).addEventListener("input", pintaNotas));
+$("notasLinhas").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-canc]"); if (!b) return;
+  const n = S.notas.find((x) => x.chave === b.dataset.canc);
+  modal(`<h3 id="modalTit">Cancelar a nota nº ${esc(n.numero)}?</h3><div>${esc(n.cliente)} → ${esc(n.tomador)}<br>R$ ${brl(num(n.valor))}</div>
+    <div class="campo"><label for="mMot">Motivo <span>(mínimo 15 letras)</span></label><textarea id="mMot" rows="3">Erro na emissão da nota fiscal</textarea></div><div id="mErr" class="mini" style="color:#A1271B;white-space:pre-wrap"></div>
+    <div class="bts"><button type="button" class="btn neutro" data-fechar>Voltar</button><button type="button" class="btn cheio" id="mCanc" style="background:#B42318;border-color:#B42318">Cancelar nota</button></div>`);
+  $("mCanc").onclick = async () => {
+    $("mCanc").disabled = true;
+    try { const r = (await api("/api/cancelar", { chave: n.chave, motivo: $("mMot").value })).resultado; if (!r.ok) throw new Error(r.mensagem); fechaModal(); carregaNotas(); }
+    catch (e) { $("mErr").textContent = e.message; $("mCanc").disabled = false; }
+  };
+});
+$("btnPasta").onclick = () => { if (!DEMO) api("/api/abrir_pasta", {}); };
+
+/* ── FECHAMENTO ── */
+$("btnFec").onclick = async () => {
+  const ids = [...document.querySelectorAll("#fecClis input:checked")].map((i) => i.value);
+  const b = $("btnFec"); b.disabled = true; b.innerHTML = '<span class="girando"></span> Buscando no sistema nacional…';
+  try { pintaFec((await api("/api/fechamento", { mes: $("fecMes").value, ambiente: S.amb, clientes: ids })).fechamento); }
+  catch (e) { alert(e.message); }
+  b.disabled = false; b.textContent = "Gerar fechamento";
+};
+function pintaFec(f) {
+  $("fecBox").classList.remove("hide");
+  const [a, m] = f.mes.split("-"); $("fecTit").textContent = `Fechamento ${m}/${a}` + (S.amb !== "producao" ? " (teste)" : "");
+  $("fecZip").href = urlArquivo(f.zip, 1); $("fecXlsx").href = urlArquivo(f.xlsx, 1);
+  const t = f.totais;
+  $("fecKpis").innerHTML = `<div class="kpi"><small>Notas emitidas válidas</small><b>${t.emitidas}</b></div><div class="kpi"><small>Valor emitido</small><b>R$ ${brl(t.valor_emitido)}</b></div><div class="kpi"><small>Notas recebidas</small><b>${t.recebidas}</b></div>`;
+  $("fecSinc").innerHTML = f.sincronizacao.map((s) => `<div class="confere ${s.erro ? "mal" : "ok"}" style="display:block">${s.erro ? ICON_ALERTA : ICON_OK} <b>${esc(s.cliente)}</b>: ${s.erro ? esc(s.erro) : `${s.novos} documento(s) novo(s) baixado(s)`}</div>`).join("");
+  $("fecLinhas").innerHTML = f.linhas.length ? f.linhas.map((l) => `<tr><td>${esc(l.cliente)}</td><td><span class="badge ${l.tipo === "Emitida" ? "" : "azul"}">${esc(l.tipo)}</span></td>
+    <td style="font-weight:700">${esc(l.numero)}</td><td>${esc((l.competencia || "").split("-").reverse().join("/"))}</td><td>${esc(l.tipo === "Emitida" ? l.tomador : l.prestador)}</td>
+    <td class="num">R$ ${brl(num(l.valor))}</td><td><span class="badge${l.situacao === "Cancelada" ? " canc" : ""}">${esc(l.situacao)}</span></td></tr>`).join("")
+    : '<tr><td colspan="7" class="mini" style="padding:24px">Nenhuma nota nesse mês.</td></tr>';
+}
+
+/* ── CLIENTES ── */
+function pintaCadastro() {
+  $("cliLinhas").innerHTML = S.clientes.map((c) => `<tr><td><b>${esc(c.nome)}</b></td><td style="white-space:nowrap">${esc(c.cnpj_fmt)}</td><td>${esc(c.cidade || "")}</td>
+    <td>${esc((c.cTribNac || "").replace(/(\d\d)(\d\d)(\d\d)/, "$1.$2.$3"))}<div class="mini">${esc(c.servico_nome || "")}</div></td><td>${esc(c.cNBS || "—")}</td>
+    <td>${c.pTotTribSN ? esc(String(c.pTotTribSN).replace(".", ",")) + "%" : "—"}</td><td>${esc(c.inscricao_municipal || "—")}</td>
+    <td>${c.pendencias.length ? `<span class="badge erro">Falta: ${esc(c.pendencias.join(", "))}</span>` : '<span class="badge">Pronto</span>'}${(c.pendente_extra || []).map((p) => `<div class="mini" style="margin-top:4px">${esc(p)}</div>`).join("")}</td></tr>`).join("");
+}
+
+/* ── início ── */
+async function recarregaEstado(manterTela) {
+  const r = await api("/api/estado");
+  S.amb = r.ambiente; S.clientes = r.clientes; S.cert = r.certificado;
+  pintaModo(); pintaCert(); pintaCadastro();
+  $("fCli").innerHTML = '<option value="">Todos</option>' + S.clientes.map((c) => `<option value="${esc(c.id)}">${esc(c.apelido || c.nome)}</option>`).join("");
+  $("fecClis").innerHTML = S.clientes.filter((c) => !c.pendencias.length).map((c) => `<label><input type="checkbox" value="${esc(c.id)}" checked> ${esc(c.apelido || c.nome)}</label>`).join("");
+  const hoje = new Date(r.hoje + "T12:00:00"); const ant = new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1);
+  if (!$("fecMes").value) $("fecMes").value = `${ant.getFullYear()}-${String(ant.getMonth() + 1).padStart(2, "0")}`;
+  if (manterTela) { const i = S.cli; pintaClientes(); if (i != null && S.clientes[i]) { const c = S.clientes[i]; $("repetir").classList.toggle("hide", !c.ultima); if (c.ultima) { $("repTit").textContent = `Última nota: nº ${c.ultima.numero} · ${c.ultima.de}`; $("repTxt").textContent = `${c.ultima.tomador.nome || ""} · R$ ${c.ultima.valor}`; } } return; }
+  const pronto = S.clientes.findIndex((c) => !c.pendencias.length);
+  escolheCliente(pronto >= 0 ? pronto : 0);
+}
+(async function inicio() {
+  try { await fetch("/api/estado").then((r) => { if (!r.ok) throw 0; return r.json(); }).then((j) => { if (!j.ok) throw 0; }); }
+  catch (e) { DEMO = true; $("demo").classList.remove("hide"); }
+  pintaModo(); await recarregaEstado();
+  const [aba, acao] = location.hash.slice(1).split("+");
+  if (["emitir", "lote", "notas", "fechamento", "clientes"].includes(aba)) mostraAba(aba);
+  if (acao === "rodar") ({ emitir: () => $("btnRepetir").click(), fechamento: () => $("btnFec").click() }[aba] || (() => {}))();
+  if (acao === "teste") { $("fTeste").checked = true; pintaNotas(); }
+})();
 </script>
 </body>
 </html>
