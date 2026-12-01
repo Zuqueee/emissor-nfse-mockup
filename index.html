@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Emissor de Notas — mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#0B5F46;--verde-claro:#F2FAF7;--tinta:#16191F;--cinza:#5A6270;--borda:#E2E5EA;--campo:#D5D9E0;--fundo:#F4F5F7;--real:#B42318;--teste:#B7791F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);font-family:Inter,system-ui,sans-serif;color:var(--tinta);font-size:17px}
+button,input,textarea,select{font-family:inherit;color:inherit}
+button{cursor:pointer}
+input:focus,textarea:focus,select:focus{outline:3px solid #9AD7C2;outline-offset:1px}
+button:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+h1,h2,.display{font-family:'Space Grotesk',Inter,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header{background:#fff;border-bottom:1px solid var(--borda)}
+.topo{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:16px 0}
+.marca{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--verde);display:flex;align-items:center;justify-content:center}
+.marca b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:21px;line-height:1.1}
+.marca small{font-size:14px;color:var(--cinza)}
+.abas{display:flex;gap:6px;background:#EEF0F3;padding:5px;border-radius:12px}
+.abas button{height:44px;padding:0 18px;border-radius:9px;border:0;font-size:16px;font-weight:600;background:transparent;color:#4A5260}
+.abas button.on{background:#fff;color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.modo{margin-left:auto;display:flex;align-items:center;gap:10px}
+.modo span{font-size:14px;color:var(--cinza)}
+.seg{display:flex;border:2px solid var(--campo);border-radius:12px;overflow:hidden}
+.seg button{height:44px;padding:0 18px;border:0;font-size:16px;font-weight:700;background:#fff;color:#4A5260}
+.seg button.teste.on{background:var(--teste);color:#fff}
+.seg button.real.on{background:var(--real);color:#fff}
+.faixa{font-weight:600;font-size:15px}
+.faixa .wrap{display:flex;align-items:center;gap:10px;padding:10px 24px}
+.faixa.teste{background:#FFF4D6;color:#6B4A06;border-bottom:1px solid #F1DFA6}
+.faixa.real{background:var(--real);color:#fff}
+main{padding:28px 0 48px}
+.grade{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.col{flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.card{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:24px}
+.passo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.passo i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.passo h2{margin:0;font-size:22px}
+.clientes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.cli{text-align:left;padding:16px;border-radius:14px;background:#fff;border:2px solid var(--borda);min-height:110px}
+.cli.on{background:var(--verde-claro);border:3px solid var(--verde)}
+.cli b{display:block;font-size:17px;line-height:1.25}
+.cli small{display:block;font-size:13px;color:var(--cinza);margin-top:4px}
+.cli em{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:var(--verde);font-style:normal}
+.dica{font-size:14px;color:var(--cinza);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;font-size:15px;font-weight:600;background:#fff;border:2px solid var(--campo)}
+.chip.on{background:var(--verde);color:#fff;border-color:var(--verde)}
+.linha{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:15px;font-weight:600}
+.campo label span{font-weight:400;color:var(--cinza)}
+.campo input,.campo select{height:52px;border:2px solid var(--campo);border-radius:12px;padding:0 14px;font-size:18px;background:#fff}
+.campo textarea{border:2px solid var(--campo);border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.45;resize:vertical}
+.btn-sec{height:52px;padding:0 18px;border-radius:12px;border:2px solid var(--verde);background:#fff;color:var(--verde);font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.valor{display:flex;align-items:center;height:64px;border:2px solid var(--verde);border-radius:12px;padding:0 16px;gap:8px;background:var(--verde-claro)}
+.valor span{font-size:20px;font-weight:600;color:#3B4250}
+.valor input{border:0;background:transparent;font-size:28px;font-weight:700;width:100%;outline:none;height:auto;padding:0}
+.alto{height:64px!important}
+aside{flex:1 1 340px;min-width:0;position:sticky;top:16px}
+.resumo{display:flex;flex-direction:column;gap:16px}
+.rotulo{font-size:14px;font-weight:600;color:var(--cinza);letter-spacing:.04em;text-transform:uppercase}
+.mini{font-size:13px;color:var(--cinza)}
+.grande{font-size:40px;font-weight:700;line-height:1.1}
+.itens{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--borda);padding-top:14px}
+.itens div div:last-child{font-weight:600}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dois div{background:var(--fundo);border-radius:12px;padding:10px 12px}
+.dois small{display:block;font-size:12px;color:var(--cinza)}
+.btn-emitir{height:68px;border-radius:16px;border:0;font-size:21px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--verde)}
+.btn-emitir.real{background:var(--real)}
+.ok{border:2px solid var(--verde);align-items:center;text-align:center}
+.ok .selo{width:72px;height:72px;border-radius:50%;background:#E3F4EE;display:flex;align-items:center;justify-content:center}
+.ok .acoes{display:flex;flex-direction:column;gap:10px;width:100%}
+.ok .acoes button{height:56px;border-radius:14px;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+.p1{border:0;background:var(--verde);color:#fff}
+.p2{border:2px solid var(--verde);background:#fff;color:var(--verde)}
+.p3{border:0!important;background:transparent;color:#3B4250;font-size:16px!important;font-weight:600!important;text-decoration:underline;height:48px!important}
+.tabela{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;min-width:760px}
+th{text-align:left;color:var(--cinza);font-size:13px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:2px solid var(--borda)}
+td{padding:14px 12px;border-bottom:1px solid #EEF0F3}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700;background:#E3F4EE;color:var(--verde)}
+.badge.canc{background:#FBE9E7;color:#A1271B}
+.tb{height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--campo);background:#fff;font-size:14px;font-weight:600}
+.tb.x{border:0;background:transparent;color:#A1271B}
+.hide{display:none!important}
+@media (max-width:640px){.modo{margin-left:0}.grande{font-size:32px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topo">
+    <div class="marca">
+      <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></div>
+      <div><b>Emissor de Notas</b><small>Giro Contábil · NFS-e Nacional</small></div>
+    </div>
+    <nav class="abas" aria-label="Seções">
+      <button type="button" id="abaEmitir" class="on">Emitir nota</button>
+      <button type="button" id="abaHist">Notas emitidas</button>
+    </nav>
+    <div class="modo">
+      <span>Modo:</span>
+      <div class="seg" role="group" aria-label="Modo de emissão">
+        <button type="button" class="teste on" id="mTeste">Teste</button>
+        <button type="button" class="real" id="mReal">Nota real</button>
+      </div>
+    </div>
+  </div>
+  <div class="faixa teste" id="faixa"><div class="wrap">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+    <span id="faixaTxt">MODO TESTE — a nota não tem valor fiscal</span>
+  </div></div>
+</header>
+
+<main class="wrap">
+  <div class="grade" id="telaEmitir">
+    <div class="col">
+      <section class="card">
+        <div class="passo"><i>1</i><h2>Quem está prestando o serviço?</h2></div>
+        <div class="clientes" id="clientes"></div>
+      </section>
+      <section class="card">
+        <div class="passo"><i>2</i><h2>Para quem é a nota?</h2></div>
+        <div class="dica">Clientes que já receberam nota:</div>
+        <div class="chips" id="chips"></div>
+        <div class="linha">
+          <div class="campo" style="flex:1 1 220px"><label for="doc">CNPJ ou CPF</label><input id="doc" type="text"></div>
+          <button type="button" class="btn-sec"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar pelo CNPJ</button>
+        </div>
+        <div class="campo" style="margin-top:14px"><label for="nome">Nome / Razão social</label><input id="nome" type="text"><span class="mini" id="end" style="font-size:14px"></span></div>
+      </section>
+      <section class="card">
+        <div class="passo"><i>3</i><h2>Qual o serviço e o valor?</h2></div>
+        <div class="linha" style="align-items:stretch">
+          <div class="campo" style="flex:0 1 260px"><label for="valor">Valor</label><div class="valor"><span>R$</span><input id="valor" type="text" inputmode="decimal"></div></div>
+          <div class="campo" style="flex:1 1 240px"><label for="local">Local da prestação</label><select id="local" class="alto"></select></div>
+          <div class="campo" id="boxObra" style="flex:1 1 220px"><label for="obra">Código da obra (CNO)</label><input id="obra" type="text" class="alto"></div>
+        </div>
+        <div class="campo" style="margin-top:16px"><label for="desc">Descrição do serviço <span>(o mês já vem preenchido)</span></label><textarea id="desc" rows="3"></textarea></div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="card resumo" id="resumo">
+        <div class="rotulo">Confira antes de emitir</div>
+        <div><div class="mini" style="font-size:14px">Valor da nota</div><div class="grande display">R$ <span id="rValor"></span></div></div>
+        <div class="itens">
+          <div><div class="mini">De (prestador)</div><div id="rPrest"></div></div>
+          <div><div class="mini">Para (tomador)</div><div id="rTom"></div></div>
+          <div><div class="mini">Serviço</div><div id="rServ"></div></div>
+        </div>
+        <div class="dois">
+          <div><small>Simples Nacional</small><b id="rSimples"></b></div>
+          <div><small>ISS</small><b>Não retido</b></div>
+        </div>
+        <button type="button" class="btn-emitir" id="btnEmitir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span id="btnTxt">Emitir nota de teste</span></button>
+        <div class="mini" style="text-align:center">Vai pelo certificado do escritório, com procuração do cliente.</div>
+      </div>
+
+      <div class="card resumo ok hide" id="sucesso">
+        <div class="selo"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0B5F46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="display" style="font-size:26px;font-weight:700">Nota emitida!</div>
+        <div style="font-size:16px;color:#3B4250">Nota nº <strong id="sNum"></strong> · R$ <span id="sValor"></span><br><span id="sTom"></span></div>
+        <div class="mini" style="font-size:12px;word-break:break-all">Chave: <span id="sChave"></span></div>
+        <div class="acoes">
+          <button type="button" class="p1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Abrir PDF</button>
+          <button type="button" class="p2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Enviar por e-mail ao cliente</button>
+          <button type="button" class="p3" id="btnNova">Emitir outra nota</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="card hide" id="telaHist">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px">
+      <h2 style="margin:0;font-size:24px">Notas emitidas</h2>
+      <span class="mini" style="font-size:15px">novembro/2026</span>
+      <button type="button" class="tb" style="margin-left:auto;height:44px;font-size:15px">Abrir pasta das notas</button>
+    </div>
+    <div class="tabela"><table>
+      <thead><tr><th>Data</th><th>Nº</th><th>Prestador</th><th>Tomador</th><th style="text-align:right">Valor</th><th>Situação</th><th></th></tr></thead>
+      <tbody id="hist"></tbody>
+    </table></div>
+  </section>
+</main>
+
+<script>
+const CLIENTES = [
+  { apelido:'Giro Contábil', nome:'GIRO CONTABIL - SERVICOS CONTABEIS LTDA', cnpj:'22.674.871/0001-23', servico:'17.19.01 · Contabilidade', simples:'10,92%', local:'Assis / SP', obra:null,
+    desc:'SERVIÇOS PRESTADOS REFERENTE AO MÊS: 11/2026',
+    toms:[ { nome:'WONDER EMPREENDIMENTOS IMOBILIARIOS SPE LTDA', doc:'36.042.394/0001-98', end:'Rua José de Alencar, 265 · Vila Xavier · Assis/SP', valor:'810,00' },
+           { nome:'BTA SOLUCOES EM TECNOLOGIA LTDA', doc:'28.678.567/0001-30', end:'Rua João Flauzino Pereira, 20 · Vila São Cristóvão · Assis/SP', valor:'500,00' } ] },
+  { apelido:'Gessoaço', nome:'GESSOACO SERVICOS DE ACABAMENTO EM GESSO LTDA', cnpj:'22.647.014/0001-34', servico:'07.06.02 · Gesso e revestimentos', simples:'8,17%', local:'Assis / SP', obra:'90.017.85416/74',
+    desc:'Prestação de serviços especializados de revestimento com gesso liso no Residencial Atacama, Ouro Verde, Assis/SP.',
+    toms:[ { nome:'DUACO EMPREENDIMENTOS E ADMINISTRACAO DE IMOVEIS LTDA', doc:'04.811.182/0001-31', end:'Av. do Manganês, 451, Sala 03 · Distrito Industrial · Assis/SP', valor:'17.863,80' } ] },
+  { apelido:'Brencon Engenharia', nome:'BRENCON ENGENHARIA E CONSTRUCAO CIVIL LTDA', cnpj:'23.663.759/0001-50', servico:'07.01.01 · Engenharia', simples:'8,44%', local:'Guarulhos / SP', locais:['Guarulhos / SP','São Bernardo do Campo / SP','Assis / SP'], obra:null,
+    desc:'PRESTAÇÃO DE SERVIÇOS DE ENGENHARIA NAS OBRAS DE GUARULHOS REF. 11/2026.',
+    toms:[ { nome:'ECR SERVICOS E CONSULTORIA DE ENGENHARIA E TECNOLOGIA LTDA', doc:'42.161.372/0001-40', end:'Rua Bela Cintra, 1200 · Consolação · São Paulo/SP', valor:'12.657,43' } ] },
+  { apelido:'Avanzi', nome:'AVANZI INTERMEDIACOES LTDA', cnpj:'55.077.369/0001-94', servico:'17.03.03 · Organização administrativa', simples:'6,00%', local:'Assis / SP', obra:null,
+    desc:'Serviços prestados ref. 11/2026',
+    toms:[ { nome:'SUPREMA VEICULOS E PECAS LTDA', doc:'47.533.625/0001-82', end:'Av. Rui Barbosa, 3018 · Jardim Paulista · Assis/SP', valor:'13.234,90' } ] },
+  { apelido:'Cemaq', nome:'CEMAQ APOIO EMPRESARIAL LTDA', cnpj:'23.391.010/0001-09', servico:'17.03.01 · Organização técnica', simples:'8,31%', local:'Assis / SP', obra:null,
+    desc:'SERVIÇOS PRESTADOS REF. 11/2026',
+    toms:[ { nome:'DUACO EMPREENDIMENTOS E ADMINISTRACAO DE IMOVEIS LTDA', doc:'04.811.182/0001-31', end:'Av. do Manganês, 451, Sala 03 · Distrito Industrial · Assis/SP', valor:'24.419,00' } ] }
+];
+const HIST = [
+  ['30/11 14:15','1','Avanzi','Suprema Veículos','13.234,90','Emitida'],
+  ['30/11 14:12','1','Cemaq','Duaço Empreend.','24.419,00','Emitida'],
+  ['30/11 14:10','1','Brencon','ECR Engenharia','12.657,43','Emitida'],
+  ['30/11 14:08','1','Gessoaço','Duaço Empreend.','17.863,80','Emitida'],
+  ['30/11 14:02','2','Giro Contábil','BTA Soluções','500,00','Cancelada']
+];
+const st = { cli:0, tom:0, real:false };
+const $ = (id) => document.getElementById(id);
+const check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function emitida(on){ $('resumo').classList.toggle('hide', on); $('sucesso').classList.toggle('hide', !on); }
+
+function render(){
+  const c = CLIENTES[st.cli], t = c.toms[Math.min(st.tom, c.toms.length-1)];
+  $('clientes').innerHTML = CLIENTES.map((x,i) =>
+    `<button type="button" class="cli${i===st.cli?' on':''}" data-i="${i}"><b>${esc(x.apelido)}</b><small>${esc(x.cnpj)}</small><em>${check}Procuração ativa</em></button>`).join('');
+  $('chips').innerHTML = c.toms.map((x,i) =>
+    `<button type="button" class="chip${i===st.tom?' on':''}" data-t="${i}">${esc(x.nome)}</button>`).join('');
+  $('doc').value = t.doc; $('nome').value = t.nome; $('end').textContent = t.end;
+  $('valor').value = t.valor; $('desc').value = c.desc;
+  $('local').innerHTML = (c.locais || [c.local]).map((l) => `<option${l===c.local?' selected':''}>${esc(l)}</option>`).join('');
+  $('boxObra').classList.toggle('hide', !c.obra); $('obra').value = c.obra || '';
+  resumo();
+}
+function resumo(){
+  const c = CLIENTES[st.cli];
+  $('rValor').textContent = $('valor').value; $('rPrest').textContent = c.nome; $('rTom').textContent = $('nome').value;
+  $('rServ').textContent = c.servico; $('rSimples').textContent = c.simples;
+}
+function modo(real){
+  st.real = real;
+  $('mTeste').classList.toggle('on', !real); $('mReal').classList.toggle('on', real);
+  $('faixa').className = 'faixa ' + (real ? 'real' : 'teste');
+  $('faixaTxt').textContent = real ? 'NOTA REAL — tem valor fiscal e vai para o cliente' : 'MODO TESTE — a nota não tem valor fiscal';
+  $('btnEmitir').classList.toggle('real', real);
+  $('btnTxt').textContent = real ? 'Emitir nota REAL' : 'Emitir nota de teste';
+}
+function aba(hist){
+  $('abaEmitir').classList.toggle('on', !hist); $('abaHist').classList.toggle('on', hist);
+  $('telaEmitir').classList.toggle('hide', hist); $('telaHist').classList.toggle('hide', !hist);
+}
+$('clientes').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b){ st.cli = +b.dataset.i; st.tom = 0; emitida(false); render(); } });
+$('chips').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b){ st.tom = +b.dataset.t; emitida(false); render(); } });
+['valor','nome'].forEach((id) => $(id).addEventListener('input', resumo));
+$('mTeste').onclick = () => modo(false); $('mReal').onclick = () => modo(true);
+$('abaEmitir').onclick = () => aba(false); $('abaHist').onclick = () => aba(true);
+$('btnEmitir').onclick = () => {
+  $('sNum').textContent = st.real ? '185' : '3'; $('sValor').textContent = $('valor').value; $('sTom').textContent = $('nome').value;
+  $('sChave').textContent = st.real ? '35040082222674871000123000000000018526120000000000' : '35040082222674871000123000000000000326112412345174';
+  emitida(true);
+};
+$('btnNova').onclick = () => { emitida(false); render(); };
+$('hist').innerHTML = HIST.map((h) => `<tr><td style="white-space:nowrap">${h[0]}</td><td style="font-weight:700">${h[1]}</td><td>${esc(h[2])}</td><td>${esc(h[3])}</td><td style="text-align:right;font-weight:600;white-space:nowrap">R$ ${h[4]}</td><td><span class="badge${h[5]==='Cancelada'?' canc':''}">${h[5]}</span></td><td style="white-space:nowrap;text-align:right"><button type="button" class="tb">PDF</button> <button type="button" class="tb x">Cancelar</button></td></tr>`).join('');
+render();
+</script>
+</body>
+</html>
