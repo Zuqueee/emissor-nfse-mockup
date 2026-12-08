@@ -160,3 +160,26 @@ window.DEMO_CLIENTES = [{"id": "giro", "nome": "ALFA CONTABILIDADE E ASSESSORIA 
     return base(caminho, corpo, S);
   };
 })();
+
+/* ── demonstração: licença e edição Empresa (?edicao=empresa) ── */
+(function () {
+  const base = window.DEMO_API;
+  const empresa = /edicao=empresa/.test(location.search + location.hash);
+  const EMP = { id: "delta", apelido: "Transportes Delta", nome: "TRANSPORTES DELTA LTDA", cnpj: "44555666000163", cnpj_fmt: "44.555.666/0001-63",
+    municipio_ibge: "3504008", uf: "SP", cidade: "Cidade Exemplo/SP", inscricao_municipal: "20001", cTribNac: "160201", cNBS: "106020000",
+    servico_nome: "Outros serviços de transporte de natureza municipal", local_prestacao_ibge: "3504008", local_nome: "Cidade Exemplo",
+    descricao_padrao: "FRETE MUNICIPAL REF. {mes_anterior}", descricao_hoje: "FRETE MUNICIPAL REF. 11/2026", pTotTribSN: "9.12", pendencias: [],
+    tomadores: [{ cpf_cnpj: "11222333000181", nome: "MERCADO BOM PRECO LTDA", ultimo_valor: "1.850,00" }, { cpf_cnpj: "22333444000172", nome: "DISTRIBUIDORA NORTE LTDA", ultimo_valor: "3.420,00" }, { cpf_cnpj: "33444555000163", nome: "ATACADO CENTRAL LTDA", ultimo_valor: "980,00" }],
+    ultima: { de: "28/11/2026 16:40", numero: "1287", tomador: { cpf_cnpj: "11222333000181", nome: "MERCADO BOM PRECO LTDA" }, valor: "1.850,00", descricao: "FRETE MUNICIPAL REF. 11/2026", local: "", obra: "" } };
+  if (empresa) { window.DEMO_ESCRITORIO = "Transportes Delta"; window.DEMO_CLIENTES.push(EMP); }
+  window.DEMO_API = async function (caminho, corpo, S) {
+    const r = await base(caminho, corpo, S);
+    if (caminho === "/api/estado") {
+      r.licenca = empresa
+        ? { ok: true, situacao: "ativa", edicao: "empresa", plano: "empresa", lic: "TRAN-5E6F", titular: "Transportes Delta", valido_ate: "17/01/2027", dias: 40, max_empresas: 1, mensagem: "Licença ativa até 17/01/2027." }
+        : { ok: true, situacao: "ativa", edicao: "escritorio", plano: "escritorio", lic: "DEMO-0001", titular: window.DEMO_ESCRITORIO, valido_ate: "08/12/2027", dias: 365, max_empresas: 20, mensagem: "Licença ativa até 08/12/2027." };
+      if (empresa) r.clientes = [EMP];
+    }
+    return r;
+  };
+})();

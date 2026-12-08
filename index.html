@@ -41,6 +41,9 @@ nav.abas button.on{color:var(--verde);border-bottom-color:var(--verde)}
 .faixa .wrap{display:flex;align-items:center;gap:10px;padding:10px 24px}
 .faixa.teste{background:#FFF4D6;color:#6B4A06;border-bottom:1px solid #F1DFA6}
 .faixa.real{background:var(--real);color:#fff}
+.licaviso{font-weight:600;font-size:15px;background:#FBE9E7;color:#A1271B;border-bottom:1px solid #F3C7C0}
+.licaviso.amarelo{background:#FFF4D6;color:#6B4A06;border-bottom-color:#F1DFA6}
+.licaviso .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 24px}
 .demo{background:#1E293B;color:#E2E8F0;font-size:14px}
 .demo .wrap{padding:8px 24px}
 main{padding:26px 0 60px}
@@ -203,6 +206,7 @@ td.num{text-align:right;white-space:nowrap;font-weight:600}
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
     <span id="faixaTxt"></span>
   </div></div>
+  <div class="licaviso hide" id="licAviso"><div class="wrap"><span id="licAvisoTxt"></span> <button type="button" class="btn peq" id="licAvisoBtn" style="margin-left:12px;height:34px">Ativar licença</button></div></div>
   <div class="demo hide" id="demo"><div class="wrap">Demonstração: nada é enviado ao governo. No computador do escritório esta mesma tela emite as notas de verdade.</div></div>
 </header>
 
@@ -345,6 +349,13 @@ td.num{text-align:right;white-space:nowrap;font-weight:600}
 
 <!-- ═════════ CLIENTES ═════════ -->
 <section id="aba-clientes" class="hide">
+  <div class="card" style="margin-bottom:20px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+      <h2 class="tit">Licença</h2>
+      <button type="button" class="btn peq soAdmin" id="btnLic" style="margin-left:auto">Colar licença nova</button>
+    </div>
+    <div id="licInfo" style="margin-top:12px"></div>
+  </div>
   <div class="card" style="margin-bottom:20px">
     <h2 class="tit">Certificado do escritório</h2>
     <div id="certInfo" style="margin-top:12px"></div>
@@ -632,7 +643,7 @@ function escolheCliente(i) {
   const u = c.ultima;
   $("repetir").classList.toggle("hide", !u);
   if (u) { $("repTit").textContent = `Última nota: nº ${u.numero} · ${u.de}`; $("repTxt").textContent = `${u.tomador.nome || "consumidor"} · R$ ${u.valor}`; }
-  resumo(); conferirLogo();
+  resumo(); conferirLogo(); if (typeof aplicaEdicao === "function" && S.lic) aplicaEdicao();
 }
 function preencheTomador(t, k) {
   document.querySelectorAll("#chips .chip").forEach((b) => b.classList.toggle("on", +b.dataset.t === k));
@@ -948,11 +959,55 @@ async function carregaAtt() {
 }
 $("sino").onclick = () => mostraAba("atualizacoes");
 
+
+/* ── LICENÇA ── */
+const NOME_PLANO = { escritorio_basico: "Escritório Básico (até 5 empresas)", escritorio: "Escritório (até 20 empresas)", escritorio_profissional: "Escritório Profissional (até 50 empresas)", escritorio_ilimitado: "Escritório Ilimitado", empresa: "Empresa (1 CNPJ)", empresa_filiais: "Empresa com filiais (até 5 CNPJs)", cortesia: "Cortesia" };
+function pintaLicenca(l) {
+  S.lic = l || { ok: true, situacao: "ativa", edicao: "escritorio" };
+  const L = S.lic, ruim = !L.ok, alerta = ["vencendo", "tolerancia"].includes(L.situacao);
+  $("licAviso").classList.toggle("hide", !(ruim || alerta));
+  $("licAviso").classList.toggle("amarelo", !ruim);
+  $("licAvisoTxt").textContent = L.mensagem || "";
+  $("licAvisoBtn").classList.toggle("hide", !(S.usuario && S.usuario.papel === "admin"));
+  $("licInfo").innerHTML = L.lic
+    ? `<div class="kpis" style="margin:0"><div class="kpi"><small>Plano</small><b style="font-size:18px">${esc(NOME_PLANO[L.plano] || L.plano)}</b></div>
+       <div class="kpi"><small>Válida até</small><b>${esc(L.valido_ate)}</b></div>
+       <div class="kpi"><small>Situação</small><b style="font-size:18px;color:${ruim ? "#A1271B" : alerta ? "#8A5A00" : "#0B5F46"}">${esc({ ativa: "Ativa", vencendo: "Vencendo", tolerancia: "Vencida (tolerância)", vencida: "Vencida", limite: "Acima do limite", relogio: "Data do PC errada" }[L.situacao] || L.situacao)}</b></div></div>
+       <p class="mini" style="font-size:14px;margin:10px 0 0">Licença ${esc(L.lic)} · ${esc(L.titular || "")}. O modo TESTE funciona sempre; a nota real precisa da licença em dia.</p>`
+    : `<p class="confere mal" style="margin:0">${esc(L.mensagem || "Sem licença.")}</p>`;
+  aplicaEdicao();
+}
+function colarLicenca() {
+  modal(`<h3 id="modalTit">Ativar licença</h3><p style="margin:0;font-size:15px">Cole aqui o código de licença que o fornecedor enviou (um texto longo).</p>
+    <div class="campo"><label for="mLic">Código da licença</label><textarea id="mLic" rows="5" style="font-family:monospace;font-size:13px"></textarea></div>
+    <div id="mErr" class="mini" style="color:#A1271B"></div>
+    <div class="bts"><button type="button" class="btn neutro" data-fechar>Cancelar</button><button type="button" class="btn cheio" id="mAtivar">Ativar</button></div>`);
+  $("mAtivar").onclick = async () => { try { const r = await api("/api/licenca", { licenca: $("mLic").value }); pintaLicenca(r.licenca); fechaModal(); } catch (e) { $("mErr").textContent = e.message; } };
+}
+$("btnLic").onclick = colarLicenca; $("licAvisoBtn").onclick = colarLicenca;
+function aplicaEdicao() {
+  const emp = S.lic && S.lic.edicao === "empresa";
+  document.body.classList.toggle("ed-empresa", emp);
+  const cart = $("clientes").closest(".card"), so1 = emp && S.clientes.length === 1;
+  if (cart) {
+    $("clientes").classList.toggle("hide", so1);
+    cart.querySelector(".passo").classList.toggle("hide", so1);
+    cart.classList.toggle("hide", so1 && $("repetir").classList.contains("hide"));
+    if (so1) $("repetir").style.marginTop = "0";
+  }
+  document.querySelectorAll("#aba-emitir .passo i").forEach((el, k) => { el.textContent = so1 ? (k === 0 ? "" : String(k)) : String(k + 1); });
+  const abaCli = document.querySelector('#abas [data-aba="clientes"]'); if (abaCli) abaCli.textContent = emp ? "Minha empresa" : "Clientes";
+  const nota = document.querySelector("#resumo .mini:last-child");
+  if (nota) nota.textContent = emp ? "Vai pelo certificado da própria empresa. Se o portal estiver instável, pode tentar de novo: a nota não sai duplicada."
+                                   : "Vai pelo certificado do escritório, com procuração do cliente. Se o portal estiver instável, pode tentar de novo: a nota não sai duplicada.";
+}
+
 /* ── início ── */
 async function recarregaEstado(manterTela) {
   const r = await api("/api/estado");
   S.amb = r.ambiente; S.clientes = r.clientes; S.cert = r.certificado;
   if (r.usuario) pintaUsuario(r.usuario);
+  pintaLicenca(r.licenca);
   if (r.atualizacoes) { let visto = ""; try { visto = localStorage.getItem("att_visto") || ""; } catch (e) {} $("sinoPonto").classList.toggle("hide", !(r.atualizacoes.biblioteca_nova || r.atualizacoes.ultima_data > visto)); }
   pintaModo(); pintaCert(); pintaCadastro();
   $("fCli").innerHTML = '<option value="">Todos</option>' + S.clientes.map((c) => `<option value="${esc(c.id)}">${esc(c.apelido || c.nome)}</option>`).join("");

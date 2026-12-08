@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Licenças — Emissor de Notas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#0B5F46;--tinta:#16191F;--cinza:#5A6270;--borda:#E2E5EA;--fundo:#F4F5F7;--erro:#A1271B}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);font-family:Inter,system-ui,sans-serif;color:var(--tinta);font-size:15px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2{font-family:'Space Grotesk',Inter,sans-serif;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--borda)}header .wrap{display:flex;align-items:center;gap:16px;padding:14px 20px;flex-wrap:wrap}
+.card{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.kpi{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:14px 16px}.kpi small{display:block;color:var(--cinza);font-size:13px}.kpi b{font-size:26px;font-family:'Space Grotesk',Inter,sans-serif}
+.btn{height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--verde);background:#fff;color:var(--verde);font-weight:700}
+.btn.cheio{background:var(--verde);color:#fff}.btn.peq{height:32px;padding:0 10px;font-size:13px;border-width:1.5px}.btn.perigo{border-color:#E8B4AD;color:var(--erro)}
+.tabela{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:1050px}
+th{text-align:left;color:var(--cinza);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 8px;border-bottom:2px solid var(--borda)}
+td{padding:10px 8px;border-bottom:1px solid #EEF0F3;vertical-align:top}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#E3F4EE;color:var(--verde)}
+.badge.amar{background:#FFF4D6;color:#6B4A06}.badge.verm{background:#FBE9E7;color:var(--erro)}.badge.cinza{background:#EEF0F3;color:#4A5260}
+.mini{font-size:12px;color:var(--cinza)}
+.campo{display:flex;flex-direction:column;gap:5px}.campo label{font-weight:600;font-size:14px}.campo input,.campo select{height:42px;border:2px solid #D5D9E0;border-radius:10px;padding:0 12px;background:#fff}
+.linha{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filtros button{border:2px solid var(--borda);background:#fff;border-radius:999px;padding:6px 14px;font-weight:600}.filtros button.on{border-color:var(--verde);color:var(--verde)}
+.fundo{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:18px;padding:22px;max-width:620px;width:100%;display:flex;flex-direction:column;gap:12px}
+textarea{width:100%;font-family:monospace;font-size:12px;border:2px solid #D5D9E0;border-radius:10px;padding:10px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 style="font-size:22px">Licenças · Emissor de Notas</h1>
+  <span class="mini" id="onde"></span>
+  <div style="margin-left:auto;display:flex;gap:8px" class="hide" id="acoesTopo"><button class="btn cheio" id="bNova">+ Nova licença</button><button class="btn" id="bSair">Sair</button></div>
+</div></header>
+
+<main class="wrap" style="padding-top:20px;padding-bottom:40px">
+  <section class="card" id="login" style="max-width:520px;margin:40px auto">
+    <h2 style="font-size:22px;margin-bottom:12px">Entrar no painel</h2>
+    <div class="campo"><label for="url">Endereço da função de administração</label><input id="url" placeholder="https://xxxx.supabase.co/functions/v1/licencas-admin"></div>
+    <div class="campo" style="margin-top:10px"><label for="senha">Senha de administrador</label><input id="senha" type="password"></div>
+    <p class="mini">A senha fica só nesta aba do navegador. Digite <b>demo</b> no endereço para ver com dados de exemplo.</p>
+    <div id="erroLogin" style="color:var(--erro)"></div>
+    <button class="btn cheio" id="bEntrar" style="margin-top:8px">Entrar</button>
+  </section>
+
+  <section id="app" class="hide">
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <div class="filtros" id="filtros">
+        <button data-f="todas" class="on">Todas</button><button data-f="atencao">Vencendo / vencidas</button><button data-f="bloqueadas">Bloqueadas</button><button data-f="sumidas">Sem checar há 7+ dias</button>
+      </div>
+      <div class="tabela"><table>
+        <thead><tr><th>Cliente</th><th>Plano</th><th>Válida até</th><th>Situação</th><th>Última checagem</th><th>Uso (mês)</th><th>Contato</th><th></th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2 style="font-size:18px;margin-bottom:8px">Histórico</h2><div id="eventos" class="mini" style="font-size:13px;line-height:1.7"></div></div>
+  </section>
+</main>
+<div class="fundo hide" id="fundo"><div class="modal" id="modal"></div></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const PRECO = { escritorio_basico: 25, escritorio: 59, escritorio_profissional: 99, escritorio_ilimitado: 149, empresa: 39, empresa_filiais: 79, cortesia: 0 };
+const NOME = { escritorio_basico: "Escritório Básico (5)", escritorio: "Escritório (20)", escritorio_profissional: "Profissional (50)", escritorio_ilimitado: "Ilimitado", empresa: "Empresa (1)", empresa_filiais: "Empresa filiais (5)", cortesia: "Cortesia" };
+let CFG = {}, DADOS = { licencas: [], eventos: [] }, FILTRO = "todas";
+try { CFG = JSON.parse(sessionStorage.getItem("painel") || "{}"); } catch (e) {}
+
+async function chamar(corpo) {
+  if (CFG.url === "demo") return demo(corpo);
+  const r = await fetch(CFG.url, { method: "POST", headers: { "content-type": "application/json", "x-admin-senha": CFG.senha }, body: JSON.stringify(corpo) });
+  const j = await r.json(); if (!r.ok) throw new Error(j.erro || r.status); return j;
+}
+const diasDe = (iso) => Math.round((new Date(iso + "T12:00:00") - new Date(new Date().toISOString().slice(0, 10) + "T12:00:00")) / 864e5);
+function situacao(l) {
+  if (l.bloqueada) return ["Bloqueada", "verm"];
+  const d = l.dias ?? diasDe(l.valido_ate);
+  if (d < -5) return ["Vencida — nota real parada", "verm"];
+  if (d < 0) return [`Vencida (tolerância ${5 + d}d)`, "amar"];
+  if (d <= 7) return [`Vence em ${d}d`, "amar"];
+  return ["Ativa", ""];
+}
+const desde = (ts) => { if (!ts) return null; const h = (Date.now() - new Date(ts)) / 36e5; return h < 1 ? "agora há pouco" : h < 24 ? `há ${Math.floor(h)} h` : `há ${Math.floor(h / 24)} dia(s)`; };
+
+function pintar() {
+  const L = DADOS.licencas, pagas = L.filter((l) => !l.bloqueada && (l.dias ?? diasDe(l.valido_ate)) >= -5);
+  const mrr = pagas.reduce((s, l) => s + (PRECO[l.plano] || 0), 0);
+  const atencao = L.filter((l) => !l.bloqueada && (l.dias ?? diasDe(l.valido_ate)) <= 7);
+  $("kpis").innerHTML = `<div class="kpi"><small>Licenças</small><b>${L.length}</b></div><div class="kpi"><small>Em dia</small><b>${pagas.length}</b></div>
+    <div class="kpi"><small>Vencendo / vencidas</small><b style="color:#8A5A00">${atencao.length}</b></div><div class="kpi"><small>Bloqueadas</small><b style="color:#A1271B">${L.filter((l) => l.bloqueada).length}</b></div>
+    <div class="kpi"><small>Receita mensal (tabela)</small><b>R$ ${mrr.toLocaleString("pt-BR")}</b></div><div class="kpi"><small>Notas reais no mês</small><b>${L.reduce((s, l) => s + (l.notas_mes || 0), 0)}</b></div>`;
+  const vis = L.filter((l) => FILTRO === "todas" || (FILTRO === "atencao" && !l.bloqueada && (l.dias ?? diasDe(l.valido_ate)) <= 7)
+    || (FILTRO === "bloqueadas" && l.bloqueada) || (FILTRO === "sumidas" && (!l.ultima_checagem || Date.now() - new Date(l.ultima_checagem) > 7 * 864e5)));
+  $("linhas").innerHTML = vis.map((l) => { const [s, cor] = situacao(l); const lim = l.max_empresas;
+    return `<tr><td><b>${esc(l.titular)}</b><div class="mini">${esc(l.lic)} · ${esc(l.doc)}</div></td>
+      <td>${esc(NOME[l.plano] || l.plano)}<div class="mini">${l.edicao === "empresa" ? "edição Empresa" : "edição Escritório"} · R$ ${PRECO[l.plano] ?? "?"}/mês</div></td>
+      <td>${esc(l.valido_ate.split("-").reverse().join("/"))}</td><td><span class="badge ${cor}">${esc(s)}</span></td>
+      <td>${esc(desde(l.ultima_checagem) || "nunca")}<div class="mini">${l.versao ? "versão " + esc(l.versao) : ""}</div></td>
+      <td>${l.notas_mes ?? "—"} notas<div class="mini">${l.empresas ?? "—"}${lim ? "/" + lim : ""} empresas · ${l.usuarios ?? "—"} usuários${lim && l.empresas > lim ? ' · <b style="color:#A1271B">acima do plano</b>' : ""}</div></td>
+      <td class="mini">${esc(l.contato || "")}</td>
+      <td style="white-space:nowrap"><button class="btn peq" data-a="renovar" data-m="1" data-l="${esc(l.lic)}">+1 mês</button> <button class="btn peq" data-a="renovar" data-m="12" data-l="${esc(l.lic)}">+12</button>
+        <button class="btn peq" data-a="codigo" data-l="${esc(l.lic)}">Código</button> <button class="btn peq" data-a="plano" data-l="${esc(l.lic)}">Plano</button>
+        <button class="btn peq perigo" data-a="${l.bloqueada ? "desbloquear" : "bloquear"}" data-l="${esc(l.lic)}">${l.bloqueada ? "Desbloquear" : "Bloquear"}</button></td></tr>`; }).join("")
+    || '<tr><td colspan="8" class="mini" style="padding:20px">Nada aqui.</td></tr>';
+  $("eventos").innerHTML = DADOS.eventos.slice(0, 40).map((e) => `${esc(new Date(e.em).toLocaleString("pt-BR"))} · <b>${esc(e.lic)}</b> · ${esc(e.acao)} ${esc(e.detalhe || "")}`).join("<br>") || "—";
+}
+async function carregar() { DADOS = await chamar({ acao: "listar" }); pintar(); }
+function modal(h) { $("modal").innerHTML = h; $("fundo").classList.remove("hide"); }
+function fecha() { $("fundo").classList.add("hide"); }
+$("fundo").addEventListener("click", (e) => { if (e.target.id === "fundo" || e.target.closest("[data-x]")) fecha(); });
+function mostraCodigo(l, codigo, titulo) {
+  modal(`<h2 style="font-size:20px">${esc(titulo)}</h2><div>${esc(l.titular)} · ${esc(l.lic)} · até ${esc(l.valido_ate.split("-").reverse().join("/"))}</div>
+    ${codigo ? `<p class="mini" style="font-size:14px">Se o programa do cliente estiver com a renovação automática ligada, não precisa fazer nada. Senão, mande este código (Clientes → Licença → Colar licença nova):</p>
+    <textarea rows="6" readonly id="cod">${esc(codigo)}</textarea>` : "<p>Licença bloqueada: não gera código. O programa do cliente para a nota real no vencimento.</p>"}
+    <div style="display:flex;gap:8px;justify-content:flex-end">${codigo ? '<button class="btn" id="copiar">Copiar código</button>' : ""}<button class="btn cheio" data-x>Fechar</button></div>`);
+  const c = $("copiar"); if (c) c.onclick = () => { navigator.clipboard.writeText(codigo); c.textContent = "Copiado!"; };
+}
+$("linhas").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const a = b.dataset.a, lic = b.dataset.l;
+  try {
+    if (a === "plano") {
+      modal(`<h2 style="font-size:20px">Mudar plano — ${esc(lic)}</h2><div class="campo"><label for="np">Plano</label><select id="np">${Object.keys(NOME).map((p) => `<option value="${p}">${NOME[p]} — R$ ${PRECO[p]}</option>`).join("")}</select></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn cheio" id="ok">Salvar</button></div>`);
+      $("ok").onclick = async () => { const r = await chamar({ acao: "plano", lic, plano: $("np").value }); await carregar(); mostraCodigo(r.licenca, r.codigo, "Plano alterado"); };
+      return;
+    }
+    if (a === "bloquear" && !confirm(`Bloquear ${lic}? Ela não renova mais e a nota real para no vencimento.`)) return;
+    const r = await chamar({ acao: a, lic, meses: Number(b.dataset.m) || undefined });
+    await carregar();
+    if (a === "renovar" || a === "codigo") mostraCodigo(r.licenca, r.codigo, a === "renovar" ? "Licença renovada" : "Código da licença");
+  } catch (err) { alert(err.message); }
+});
+$("filtros").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (!b) return; FILTRO = b.dataset.f; document.querySelectorAll("#filtros button").forEach((x) => x.classList.toggle("on", x === b)); pintar(); });
+$("bNova").onclick = () => {
+  modal(`<h2 style="font-size:20px">Nova licença</h2>
+    <div class="campo"><label for="nt">Escritório / empresa</label><input id="nt"></div>
+    <div class="linha"><div class="campo" style="flex:1"><label for="nd">CNPJ</label><input id="nd"></div><div class="campo" style="flex:1"><label for="nc">Contato (WhatsApp/e-mail)</label><input id="nc"></div></div>
+    <div class="linha"><div class="campo" style="flex:2"><label for="np">Plano</label><select id="np">${Object.keys(NOME).map((p) => `<option value="${p}"${p === "escritorio" ? " selected" : ""}>${NOME[p]} — R$ ${PRECO[p]}</option>`).join("")}</select></div>
+      <div class="campo" style="flex:1"><label for="nm">Meses</label><input id="nm" type="number" value="1" min="1"></div></div>
+    <div id="ne" style="color:var(--erro)"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-x>Cancelar</button><button class="btn cheio" id="ok">Criar</button></div>`);
+  $("ok").onclick = async () => { try { const r = await chamar({ acao: "criar", titular: $("nt").value, doc: $("nd").value, contato: $("nc").value, plano: $("np").value, meses: Number($("nm").value) });
+    await carregar(); mostraCodigo(r.licenca, r.codigo, "Licença criada — mande este código ao cliente"); } catch (err) { $("ne").textContent = err.message; } };
+};
+$("bEntrar").onclick = async () => { CFG = { url: $("url").value.trim(), senha: $("senha").value }; try { await carregar(); sessionStorage.setItem("painel", JSON.stringify(CFG)); entrou(); } catch (e) { $("erroLogin").textContent = "Não entrou: " + e.message; } };
+$("bSair").onclick = () => { sessionStorage.removeItem("painel"); location.reload(); };
+function entrou() { $("acoesTopo").classList.remove("hide"); $("login").classList.add("hide"); $("app").classList.remove("hide"); $("onde").textContent = CFG.url === "demo" ? "demonstração" : new URL(CFG.url).host; }
+
+/* dados de exemplo (endereço "demo") */
+let MOCK = null;
+function demo(c) {
+  const hoje = new Date(), iso = (d) => new Date(hoje.getTime() + d * 864e5).toISOString().slice(0, 10), ts = (h) => new Date(hoje.getTime() - h * 36e5).toISOString();
+  MOCK = MOCK || { licencas: [
+    { lic: "ALFA-57D0", titular: "Alfa Contabilidade", doc: "11444777000161", plano: "cortesia", edicao: "escritorio", max_empresas: null, valido_ate: iso(365), bloqueada: false, ultima_checagem: ts(2), versao: "1.1.0", empresas: 7, notas_mes: 46, usuarios: 2, contato: "(18) 9 0000-0001" },
+    { lic: "BETA-1A2B", titular: "Beta Assessoria Contábil", doc: "22333444000181", plano: "escritorio", edicao: "escritorio", max_empresas: 20, valido_ate: iso(4), bloqueada: false, ultima_checagem: ts(5), versao: "1.1.0", empresas: 14, notas_mes: 121, usuarios: 3, contato: "beta@exemplo.com" },
+    { lic: "GAMA-3C4D", titular: "Gama Contadores", doc: "33444555000172", plano: "escritorio_basico", edicao: "escritorio", max_empresas: 5, valido_ate: iso(-3), bloqueada: false, ultima_checagem: ts(30), versao: "1.0.0", empresas: 6, notas_mes: 18, usuarios: 1, contato: "(18) 9 0000-0003" },
+    { lic: "TRAN-5E6F", titular: "Transportes Delta", doc: "44555666000163", plano: "empresa", edicao: "empresa", max_empresas: 1, valido_ate: iso(40), bloqueada: false, ultima_checagem: ts(1), versao: "1.1.0", empresas: 1, notas_mes: 310, usuarios: 4, contato: "financeiro@delta.exemplo" },
+    { lic: "OMEG-7A8B", titular: "Ômega Escritório", doc: "55666777000154", plano: "escritorio", edicao: "escritorio", max_empresas: 20, valido_ate: iso(-12), bloqueada: true, ultima_checagem: ts(200), versao: "1.0.0", empresas: 9, notas_mes: 0, usuarios: 2, contato: "(18) 9 0000-0005" } ],
+    eventos: [{ em: ts(1), lic: "TRAN-5E6F", acao: "renovar", detalhe: "+1 mês" }, { em: ts(48), lic: "OMEG-7A8B", acao: "bloquear", detalhe: "sem pagamento" }] };
+  const l = MOCK.licencas.find((x) => x.lic === c.lic);
+  if (c.acao === "renovar") { const base = l.valido_ate > iso(0) ? l.valido_ate : iso(0); const d = new Date(base + "T12:00:00"); d.setMonth(d.getMonth() + c.meses); l.valido_ate = d.toISOString().slice(0, 10); l.bloqueada = false; delete l.dias; MOCK.eventos.unshift({ em: new Date().toISOString(), lic: l.lic, acao: "renovar", detalhe: `+${c.meses} mês(es)` }); }
+  if (c.acao === "bloquear" || c.acao === "desbloquear") { l.bloqueada = c.acao === "bloquear"; MOCK.eventos.unshift({ em: new Date().toISOString(), lic: l.lic, acao: c.acao }); }
+  if (c.acao === "plano") l.plano = c.plano;
+  if (c.acao === "criar") { const n = { lic: "NOVA-" + Math.random().toString(16).slice(2, 6).toUpperCase(), titular: c.titular, doc: c.doc, plano: c.plano, edicao: c.plano.startsWith("empresa") ? "empresa" : "escritorio", valido_ate: iso(30 * c.meses), bloqueada: false, contato: c.contato }; MOCK.licencas.push(n); return { licenca: n, codigo: "eyJleGVtcGxvIjoiZGVtbyJ9.ZGVtbw" }; }
+  return c.acao === "listar" ? MOCK : { licenca: l, codigo: l && !l.bloqueada ? "eyJleGVtcGxvIjoiZGVtbyJ9.ZGVtbw" : null };
+}
+if (location.hash === "#demo") CFG = { url: "demo" };
+if (CFG.url) carregar().then(entrou).catch(() => {});
+</script>
+</body>
+</html>
