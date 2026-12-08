@@ -145,6 +145,20 @@ td.num{text-align:right;white-space:nowrap;font-weight:600}
 .avatar{width:32px;height:32px;border-radius:50%;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
 .sino{position:relative;width:44px;height:44px;border-radius:12px;border:2px solid var(--borda);background:#fff;display:flex;align-items:center;justify-content:center}
 .sino .ponto{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#D97706;border:2px solid #fff}
+.guia{display:flex;flex-direction:column;gap:14px}
+.guia details{border:1px solid var(--borda);border-radius:16px;background:#fff}
+.guia summary{cursor:pointer;list-style:none;padding:18px 20px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:18px}
+.guia summary::-webkit-details-marker{display:none}
+.guia summary i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;font-size:16px}
+.guia summary small{display:block;font-weight:400;font-size:14px;color:var(--cinza)}
+.guia details[open] summary{border-bottom:1px solid var(--borda)}
+.guia .corpo{padding:16px 22px 20px 70px;font-size:16px;line-height:1.6}
+.guia .corpo ol,.guia .corpo ul{margin:0;padding-left:20px}
+.guia .corpo li{margin-bottom:6px}
+.guia .dica-box{margin-top:10px;background:var(--vclaro);border-radius:12px;padding:10px 14px;font-size:15px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:#3B4250;line-height:1.55}
+@media (max-width:640px){.guia .corpo{padding:14px 16px 18px}}
 .nota-att{border:1px solid var(--borda);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
 .nota-att h3{margin:0;font-size:19px}
 .nota-att .lado2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -183,6 +197,7 @@ td.num{text-align:right;white-space:nowrap;font-weight:600}
     <button type="button" data-aba="clientes">Clientes</button>
     <button type="button" data-aba="equipe" id="abaEquipe" class="hide">Equipe</button>
     <button type="button" data-aba="atualizacoes">Atualizações</button>
+    <button type="button" data-aba="ajuda">Como usar</button>
   </nav></div>
   <div class="faixa teste" id="faixa"><div class="wrap">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
@@ -335,10 +350,13 @@ td.num{text-align:right;white-space:nowrap;font-weight:600}
     <div id="certInfo" style="margin-top:12px"></div>
   </div>
   <div class="card">
-    <h2 class="tit">Clientes cadastrados</h2>
-    <p class="sub">Dados copiados das notas reais de cada cliente. Para incluir um cliente novo, mande o XML de uma nota dele.</p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+      <h2 class="tit">Clientes cadastrados</h2>
+      <label class="btn cheio peq soAdmin" style="margin-left:auto;cursor:pointer">+ Adicionar cliente pelo XML<input type="file" id="xmlCli" accept=".xml" class="hide"></label>
+    </div>
+    <p class="sub">Para incluir um cliente, envie o XML de <b>uma nota que ele já emitiu</b> (baixe no portal Emissor Nacional). O robô copia dali o código do serviço, a % do Simples, a inscrição e o resto — confira e salve.</p>
     <div class="tabela" style="margin-top:14px"><table>
-      <thead><tr><th>Cliente</th><th>CNPJ</th><th>Cidade</th><th>Serviço</th><th>NBS</th><th>% Simples</th><th>Insc. municipal</th><th>Situação</th></tr></thead>
+      <thead><tr><th>Cliente</th><th>CNPJ</th><th>Cidade</th><th>Serviço</th><th>NBS</th><th>% Simples</th><th>Insc. municipal</th><th>Situação</th><th></th></tr></thead>
       <tbody id="cliLinhas"></tbody>
     </table></div>
   </div>
@@ -401,6 +419,72 @@ td.num{text-align:right;white-space:nowrap;font-weight:600}
     </aside>
   </div>
 </section>
+<!-- ═════════ COMO USAR ═════════ -->
+<section id="aba-ajuda" class="hide">
+  <div class="grade">
+    <div class="col">
+      <div class="card">
+        <h2 class="tit">Como usar o Emissor de Notas</h2>
+        <p class="sub">Guia rápido, na ordem em que as coisas acontecem. Clique em cada passo para abrir.</p>
+      </div>
+      <div class="guia">
+        <details open><summary><i>1</i><div>Primeiro acesso<small>uma vez só, no computador do escritório</small></div></summary><div class="corpo"><ol>
+          <li>Abra o atalho <b>Emissor de Notas</b> na Área de Trabalho. O navegador abre sozinho.</li>
+          <li>Na tela <b>Primeiro acesso</b>, digite o nome do escritório e crie o seu usuário: ele será o <b>administrador</b>.</li>
+          <li>Vá na aba <b>Clientes</b> → <b>Enviar o certificado do escritório</b>: escolha o arquivo .pfx e digite a senha. O robô confere a senha antes de guardar; ela fica no cofre do próprio Windows.</li>
+          <li>Pronto: o selo verde no topo mostra até quando o certificado vale.</li></ol>
+          <div class="dica-box">O certificado usado é o <b>A1 do escritório</b>. Cada cliente precisa ter dado <b>procuração</b> ao escritório no portal Emissor Nacional — é a mesma procuração que você já usa hoje.</div></div></details>
+        <details><summary><i>2</i><div>Cadastrar os clientes<small>pelo XML de uma nota que ele já emitiu</small></div></summary><div class="corpo"><ol>
+          <li>No portal Emissor Nacional, baixe o <b>XML</b> de qualquer nota recente do cliente.</li>
+          <li>Aqui, aba <b>Clientes</b> → <b>+ Adicionar cliente pelo XML</b> → escolha o arquivo.</li>
+          <li>O robô copia tudo da nota: código do serviço, NBS, % do Simples, inscrição municipal, obra. Confira o <b>nome curto</b> e a <b>descrição padrão</b> e clique em <b>Salvar cliente</b>.</li></ol>
+          <div class="dica-box">Na descrição, escreva <b>{mes_anterior}</b> ou <b>{mes_atual}</b> onde vai o mês: o robô troca sozinho por 11/2026, 12/2026…</div></div></details>
+        <details><summary><i>3</i><div>Emitir uma nota<small>comece sempre pelo modo TESTE</small></div></summary><div class="corpo"><ol>
+          <li>Confira no topo: faixa <b>amarela = TESTE</b> (sem valor fiscal), faixa <b>vermelha = NOTA REAL</b>.</li>
+          <li>Aba <b>Emitir nota</b>: clique no cliente que está prestando o serviço.</li>
+          <li>Escolha o tomador nos botões (os de sempre aparecem ali) ou digite o CNPJ e clique em <b>Buscar pelo CNPJ</b>.</li>
+          <li>Digite o <b>valor</b> e confira a descrição.</li>
+          <li>Veja o quadro <b>Confira antes de emitir</b>: só quando aparecer <b>"Tudo certo para emitir"</b> o botão libera.</li>
+          <li>Clique em <b>Emitir</b>. Em segundos aparece o número da nota e o botão <b>Abrir PDF</b>.</li></ol>
+          <div class="dica-box">Para emitir de verdade, clique em <b>Nota real</b> no topo. O robô pede confirmação antes de cada nota real. Cada pessoa tem o seu modo: o seu teste não muda o de ninguém.</div></div></details>
+        <details><summary><i>4</i><div>Repetir a nota do mês<small>o jeito mais rápido para cliente fixo</small></div></summary><div class="corpo"><ol>
+          <li>Escolha o cliente. Se ele já emitiu pelo robô, aparece o cartão roxo <b>Última nota</b>.</li>
+          <li>Clique em <b>Repetir para este mês</b>: tomador, valor e descrição vêm preenchidos, com o mês atualizado.</li>
+          <li>Confira o valor e clique em <b>Emitir</b>.</li></ol></div></details>
+        <details><summary><i>5</i><div>Emitir várias notas de uma vez<small>planilha Excel</small></div></summary><div class="corpo"><ol>
+          <li>Aba <b>Emitir em lote</b> → <b>Baixar planilha modelo</b>.</li>
+          <li>Uma nota por linha: cliente (escolha na lista), CNPJ do tomador, nome, valor. Descrição vazia usa a padrão do cliente.</li>
+          <li>Salve e envie a planilha. O robô mostra quais linhas estão <b>prontas</b> e quais precisam <b>corrigir</b>.</li>
+          <li>Clique em <b>Emitir</b>. Uma linha com erro não trava as outras, e o robô nunca emite a mesma nota duas vezes.</li></ol></div></details>
+        <details><summary><i>6</i><div>Consultar e cancelar<small>aba Notas emitidas</small></div></summary><div class="corpo"><ol>
+          <li>Filtre por cliente, mês ou tomador. Cada linha mostra quem emitiu e tem o botão <b>PDF</b>.</li>
+          <li>Para cancelar: <b>Cancelar</b> → escreva o motivo (mínimo 15 letras) → confirmar.</li></ol>
+          <div class="dica-box"><b>Atenção:</b> o governo não aceita cancelar por procuração pela API. Se o cliente não tiver o certificado próprio cadastrado no robô, o cancelamento é feito no portal Emissor Nacional — o robô avisa e mostra o caminho.</div></div></details>
+        <details><summary><i>7</i><div>Fechamento do mês<small>XMLs + Excel de todos os clientes</small></div></summary><div class="corpo"><ol>
+          <li>Aba <b>Fechamento do mês</b>: escolha o mês e os clientes.</li>
+          <li>Clique em <b>Gerar fechamento</b>: o robô busca no sistema nacional todas as notas <b>emitidas e recebidas</b>, inclusive as feitas fora do robô.</li>
+          <li>Baixe o <b>.zip</b> (XMLs separados por cliente + Excel) ou só o <b>Excel</b> com o resumo.</li></ol></div></details>
+        <details><summary><i>8</i><div>Equipe e outros computadores<small>só para o administrador</small></div></summary><div class="corpo"><ol>
+          <li>Aba <b>Equipe</b> → <b>+ Novo usuário</b>: nome, login, senha inicial e papel (Operador ou Administrador).</li>
+          <li>Para usar de outro computador do escritório, ligue <b>Outros computadores podem entrar</b>, feche e abra o Emissor, e passe o endereço mostrado (ex.: http://192.168.0.10:8765).</li>
+          <li>Em <b>Quem fez o quê</b> fica registrado cada login, emissão, cancelamento e troca de modo.</li></ol></div></details>
+      </div>
+    </div>
+    <aside>
+      <div class="card">
+        <div class="rotulo" style="margin-bottom:6px">Perguntas frequentes</div>
+        <dl class="faq" style="margin:0">
+          <dt>O portal do governo está fora do ar. E agora?</dt><dd>Tente de novo em alguns minutos. Se a nota tiver saído e a resposta não voltou, o robô percebe e não emite outra igual.</dd>
+          <dt>Apareceu "Falta procuração" (E2245).</dt><dd>O cliente ainda não deu procuração ao escritório no Emissor Nacional, ou ela venceu. Peça ao cliente ou faça pelo acesso dele.</dd>
+          <dt>O selo do certificado ficou vermelho.</dt><dd>O certificado vence em menos de 30 dias ou a senha mudou. Renove e cadastre de novo na aba Clientes.</dd>
+          <dt>Onde ficam os PDFs?</dt><dd>Na pasta <b>notas</b> do Emissor, separados por cliente e mês. O botão <b>Abrir pasta das notas</b> leva até lá.</dd>
+          <dt>A nota de teste vale alguma coisa?</dt><dd>Não. Vai para o ambiente de testes do governo e sai com a marca "sem validade jurídica". Serve para treinar.</dd>
+          <dt>O governo mudou alguma regra?</dt><dd>Veja a aba <b>Atualizações</b> (o sino no topo fica com um ponto laranja quando há novidade).</dd>
+        </dl>
+      </div>
+    </aside>
+  </div>
+</section>
 </main>
 
 <div class="entrada hide" id="entrada">
@@ -408,6 +492,7 @@ td.num{text-align:right;white-space:nowrap;font-weight:600}
     <div class="marca"><div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></div><div><b>Emissor de Notas</b><small>NFS-e Nacional</small></div></div>
     <h1 class="disp" id="entTit">Entrar</h1>
     <p class="sub" id="entSub" style="margin:0">Use o seu login do escritório.</p>
+    <div class="campo hide" id="entEscBox"><label for="entEsc">Nome do escritório</label><input id="entEsc" autocomplete="organization"></div>
     <div class="campo hide" id="entNomeBox"><label for="entNome">Seu nome</label><input id="entNome" autocomplete="name"></div>
     <div class="campo"><label for="entLogin">Login</label><input id="entLogin" autocomplete="username" autocapitalize="none"></div>
     <div class="campo"><label for="entSenha">Senha</label><input id="entSenha" type="password" autocomplete="current-password"></div>
@@ -484,14 +569,34 @@ function pintaCert() {
   el.innerHTML = (c.ok ? ICON_OK : ICON_ALERTA) + " " + esc(c.ok ? `Certificado até ${c.validade}` : "Certificado: atenção");
   $("certInfo").innerHTML = c.ok
     ? `<div class="kpis" style="margin:0"><div class="kpi"><small>Titular</small><b style="font-size:18px">${esc(c.titular)}</b></div><div class="kpi"><small>Válido até</small><b>${esc(c.validade)}</b></div><div class="kpi"><small>Faltam</small><b>${c.dias} dias</b></div></div>${c.alerta ? '<p class="confere mal" style="margin-top:12px">Vence em menos de 30 dias — providencie a renovação.</p>' : ""}`
-    : `<p class="confere mal">${esc(c.msg || "Certificado não configurado.")}</p>${c.pedir_senha ? '<button type="button" class="btn cheio" id="btnSenha" style="margin-top:12px">Cadastrar senha do certificado</button>' : ""}`;
+    : `<p class="confere mal">${esc(c.msg || "Certificado não configurado.")}</p>`;
+  const admin = S.usuario && S.usuario.papel === "admin";
+  if (admin) $("certInfo").insertAdjacentHTML("beforeend", `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+    <button type="button" class="btn ${c.ok ? "" : "cheio"} peq" id="btnCertArq">${c.ok ? "Trocar certificado (renovação)" : "Enviar o certificado do escritório"}</button>
+    ${c.pedir_senha ? '<button type="button" class="btn peq" id="btnSenha">Só cadastrar a senha</button>' : ""}</div>`);
   const b = $("btnSenha"); if (b) b.onclick = pedirSenha;
+  const a = $("btnCertArq"); if (a) a.onclick = enviarCertificado;
 }
 function pedirSenha() {
   modal(`<h3 id="modalTit">Senha do certificado</h3><p style="margin:0">Fica guardada no próprio Windows, não em arquivo.</p>
     <div class="campo"><label for="mSenha">Senha</label><input id="mSenha" type="password"></div><div id="mErr" class="mini" style="color:#A1271B"></div>
     <div class="bts"><button type="button" class="btn neutro" data-fechar>Cancelar</button><button type="button" class="btn cheio" id="mSalvar">Salvar</button></div>`);
   $("mSalvar").onclick = async () => { try { const r = await api("/api/senha", { senha: $("mSenha").value }); S.cert = r.certificado; pintaCert(); fechaModal(); } catch (e) { $("mErr").textContent = e.message; } };
+}
+function enviarCertificado() {
+  modal(`<h3 id="modalTit">Certificado A1 do escritório</h3>
+    <p style="margin:0;font-size:15px;line-height:1.5">É o arquivo <b>.pfx</b> (ou .p12) do e-CNPJ do escritório. Se ele só está instalado no Windows: <b>Windows + R</b> → <b>certmgr.msc</b> → Pessoal → Certificados → dois cliques no do escritório → Detalhes → <b>Copiar para Arquivo</b> → "Sim, exportar a chave privada" → .PFX.</p>
+    <div class="campo"><label for="mPfx">Arquivo do certificado</label><input id="mPfx" type="file" accept=".pfx,.p12" style="height:auto;padding:10px"></div>
+    <div class="campo"><label for="mSenha">Senha do certificado</label><input id="mSenha" type="password" autocomplete="off"></div>
+    <div id="mErr" class="mini" style="color:#A1271B"></div>
+    <div class="bts"><button type="button" class="btn neutro" data-fechar>Cancelar</button><button type="button" class="btn cheio" id="mSalvar">Instalar certificado</button></div>`);
+  $("mSalvar").onclick = async () => {
+    const f = $("mPfx").files[0]; if (!f) { $("mErr").textContent = "Escolha o arquivo."; return; }
+    const fd = new FormData(); fd.append("pfx", f); fd.append("senha", $("mSenha").value);
+    $("mSalvar").disabled = true;
+    try { const r = await api("/api/certificado", fd); S.cert = r.certificado; pintaCert(); fechaModal(); }
+    catch (e) { $("mErr").textContent = e.message; $("mSalvar").disabled = false; }
+  };
 }
 $("cert").onclick = () => mostraAba("clientes");
 function mostraAba(n) {
@@ -711,11 +816,42 @@ function pintaCadastro() {
   $("cliLinhas").innerHTML = S.clientes.map((c) => `<tr><td><b>${esc(c.nome)}</b></td><td style="white-space:nowrap">${esc(c.cnpj_fmt)}</td><td>${esc(c.cidade || "")}</td>
     <td>${esc((c.cTribNac || "").replace(/(\d\d)(\d\d)(\d\d)/, "$1.$2.$3"))}<div class="mini">${esc(c.servico_nome || "")}</div></td><td>${esc(c.cNBS || "—")}</td>
     <td>${c.pTotTribSN ? esc(String(c.pTotTribSN).replace(".", ",")) + "%" : "—"}</td><td>${esc(c.inscricao_municipal || "—")}</td>
-    <td>${c.pendencias.length ? `<span class="badge erro">Falta: ${esc(c.pendencias.join(", "))}</span>` : '<span class="badge">Pronto</span>'}${(c.pendente_extra || []).map((p) => `<div class="mini" style="margin-top:4px">${esc(p)}</div>`).join("")}</td></tr>`).join("");
+    <td>${c.pendencias.length ? `<span class="badge erro">Falta: ${esc(c.pendencias.join(", "))}</span>` : '<span class="badge">Pronto</span>'}${(c.pendente_extra || []).map((p) => `<div class="mini" style="margin-top:4px">${esc(p)}</div>`).join("")}</td>
+    <td>${S.usuario && S.usuario.papel === "admin" ? `<button type="button" class="btn peq neutro" data-cli="${esc(c.id)}">Editar</button>` : ""}</td></tr>`).join("");
+  document.querySelectorAll(".soAdmin").forEach((e) => e.classList.toggle("hide", !(S.usuario && S.usuario.papel === "admin")));
 }
+function formCliente(c, avisos, jaExiste) {
+  const campo = (id, rot, val, dica) => `<div class="campo"><label for="fc_${id}">${rot}${dica ? ` <span>(${dica})</span>` : ""}</label><input id="fc_${id}" value="${esc(val ?? "")}"></div>`;
+  modal(`<h3 id="modalTit">${jaExiste ? "Atualizar" : c.id && S.clientes.some((x) => x.id === c.id) ? "Editar" : "Novo cliente"}: ${esc(c.nome)}</h3>
+    ${(avisos || []).map((a) => `<div class="confere mal">${esc(a)}</div>`).join("")}
+    ${jaExiste ? '<div class="confere mal">Este CNPJ já está cadastrado: salvar vai atualizar o cadastro com os dados deste XML.</div>' : ""}
+    <div class="mini" style="font-size:14px">CNPJ ${esc(fmtDoc(c.cnpj))} · ${esc(c.cidade || "")} · serviço ${esc((c.cTribNac || "").replace(/(\d\d)(\d\d)(\d\d)/, "$1.$2.$3"))} · NBS ${esc(c.cNBS || "—")}</div>
+    ${campo("apelido", "Nome curto (aparece no botão)", c.apelido)}
+    ${campo("pTotTribSN", "% efetiva do Simples", c.pTotTribSN ? String(c.pTotTribSN).replace(".", ",") : "", "ex.: 8,17")}
+    ${campo("inscricao_municipal", "Inscrição municipal", c.inscricao_municipal, "vazio se não tiver")}
+    ${campo("cObra", "Código da obra (CNO)", c.cObra, "só construção")}
+    <div class="campo"><label for="fc_desc">Descrição padrão <span>({mes_anterior} e {mes_atual} viram o mês)</span></label><textarea id="fc_desc" rows="3">${esc(c.descricao_padrao || "")}</textarea></div>
+    <div id="mErr" class="mini" style="color:#A1271B"></div>
+    <div class="bts"><button type="button" class="btn neutro" data-fechar>Cancelar</button><button type="button" class="btn cheio" id="fcSalvar">Salvar cliente</button></div>`);
+  $("fcSalvar").onclick = async () => {
+    const d = { ...c, apelido: $("fc_apelido").value.trim(), pTotTribSN: $("fc_pTotTribSN").value.trim() || null,
+      inscricao_municipal: $("fc_inscricao_municipal").value.trim() || null, cObra: $("fc_cObra").value.trim() || null, descricao_padrao: $("fc_desc").value.trim() };
+    delete d.avisos; delete d.pendencias; delete d.tomadores; delete d.ultima; delete d.cnpj_fmt; delete d.descricao_hoje;
+    try { await api("/api/clientes", d); fechaModal(); await recarregaEstado(true); pintaCadastro(); }
+    catch (e) { $("mErr").textContent = e.message; }
+  };
+}
+$("xmlCli").addEventListener("change", async () => {
+  const f = $("xmlCli").files[0]; if (!f) return;
+  const fd = new FormData(); fd.append("xml", f);
+  try { const r = await api("/api/clientes/xml", fd); formCliente(r.cliente, r.cliente.avisos, r.ja_cadastrado); }
+  catch (e) { alert(e.message); }
+  $("xmlCli").value = "";
+});
+$("cliLinhas").addEventListener("click", (e) => { const b = e.target.closest("[data-cli]"); if (b) formCliente(S.clientes.find((c) => c.id === b.dataset.cli)); });
 
 /* ── LOGIN / CONTA ── */
-const ABAS = ["emitir", "lote", "notas", "fechamento", "clientes", "equipe", "atualizacoes"];
+const ABAS = ["emitir", "lote", "notas", "fechamento", "clientes", "equipe", "atualizacoes", "ajuda"];
 let configurando = false;
 function mostrarEntrada(primeira) {
   configurando = !!primeira;
@@ -723,16 +859,18 @@ function mostrarEntrada(primeira) {
   $("entTit").textContent = primeira ? "Primeiro acesso" : "Entrar";
   $("entSub").textContent = primeira ? "Crie o usuário administrador do escritório. Depois ele cadastra os demais." : "Use o seu login do escritório.";
   $("entNomeBox").classList.toggle("hide", !primeira);
+  $("entEscBox").classList.toggle("hide", !primeira);
   $("entBtn").textContent = primeira ? "Criar e entrar" : "Entrar";
   $("entSenha").autocomplete = primeira ? "new-password" : "current-password";
-  setTimeout(() => (primeira ? $("entNome") : $("entLogin")).focus(), 50);
+  setTimeout(() => (primeira ? $("entEsc") : $("entLogin")).focus(), 50);
 }
 $("formEntrar").addEventListener("submit", async (e) => {
   e.preventDefault(); $("entErro").textContent = ""; $("entBtn").disabled = true;
   try {
-    const corpo = { login: $("entLogin").value, senha: $("entSenha").value, nome: $("entNome").value };
+    const corpo = { login: $("entLogin").value, senha: $("entSenha").value, nome: $("entNome").value, escritorio: $("entEsc").value };
     await api(configurando ? "/api/configurar" : "/api/entrar", corpo);
     $("entrada").classList.add("hide"); $("entSenha").value = "";
+    if (configurando && $("entEsc").value.trim()) $("nomeEsc").textContent = $("entEsc").value.trim();
     await recarregaEstado();
   } catch (err) { $("entErro").textContent = err.message; }
   $("entBtn").disabled = false;
